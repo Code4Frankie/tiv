@@ -1,0 +1,34 @@
+:root{--ink:#1c2420;--paper:#eef1ec;--indigo:#27366b;--line:#cfd6cc;--me:#dfe4f2;--bot:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+.app{display:flex;flex-direction:column;min-height:100vh}
+header{background:repeating-linear-gradient(90deg,var(--indigo) 0 22px,#fff 22px 26px);padding:0 0 6px}
+header div{background:var(--indigo);color:#fff;padding:14px 18px}
+h1{margin:0;font-size:1.25rem}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:16px 14px}
+.msg{max-width:88%;padding:10px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap}
+.me{background:var(--me);margin-left:auto}
+.bot{background:var(--bot)}
+.err{color:#8a1c1c;font-family:system-ui;font-size:14px}
+.fb{margin-top:8px;font:13px system-ui;color:#555}
+button{font:inherit;cursor:pointer}
+.fb button,.card button,.admin nav button{font:13px system-ui;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;margin-right:6px}
+form{display:flex;gap:8px;max-width:720px;width:100%;margin:0 auto;padding:10px 14px 18px}
+textarea,input[type=text],input[type=password],input:not([type]){font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}
+textarea{flex:1;resize:none}
+button.send{background:var(--indigo);color:#fff;border:0;border-radius:8px;padding:10px 20px;font:600 15px system-ui}
+button.send:disabled{opacity:.6;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #7d8fd6;outline-offset:2px}
+.note{max-width:720px;margin:0 auto;padding:0 14px 8px;font:13px system-ui;color:#555}
+.admin{width:100%;max-width:860px;margin:0 auto;padding:16px 14px;font-family:system-ui;font-size:15px}
+.admin nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center}
+.admin nav .on{background:var(--indigo);color:#fff}
+.stack{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.stack textarea{flex:none;width:100%}
+.row{display:flex;gap:8px;align-items:center}
+.muted{color:#666}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px}
+.card textarea{width:100%;margin-bottom:6px}

@@ -1,0 +1,26 @@
+{
+  "folders": [{ "name": "Tiv Assistant - Wasem", "path": "." }],
+  "settings": {
+    "files.exclude": { "**/node_modules": true },
+    "search.exclude": { "**/node_modules": true, "**/dist": true },
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "files.eol": "\n"
+  },
+  "extensions": {
+    "recommendations": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "mongodb.mongodb-vscode"]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      { "label": "Dev: server + client", "type": "shell", "command": "npm run dev", "problemMatcher": [], "group": { "kind": "build", "isDefault": true } },
+      { "label": "Seed dictionary", "type": "shell", "command": "npm run seed", "problemMatcher": [] }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      { "name": "Debug server", "type": "node", "request": "launch", "cwd": "${workspaceFolder}/server", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "console": "integratedTerminal" }
+    ]
+  }
+}

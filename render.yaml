@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: tiv-assistant-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGODB_URI
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ADMIN_KEY
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5-5
