@@ -7,19 +7,19 @@ client/   React (Vite), deploys to Vercel
 server/   Node + Express + Mongoose, deploys to Render
 ```
 
-Chat page: `/`. Admin page (words, native-speaker review, approved examples): `/#admin`.
+Pages: `/` landing page with the history of the Tiv people, `/chat` dictionary and assistant, `/signin`, `/signup`, `/admin` (words, native-speaker review, approved examples, accounts).
 
 ## 1. Local setup
 1. Install Node 20+ and open `tiv-assistant.code-workspace` in VS Code.
 2. Create a free MongoDB Atlas cluster. Create a database user and allow your IP (use 0.0.0.0/0 for now; tighten later). Copy the connection string.
-3. `cp server/.env.example server/.env` and fill in `MONGODB_URI`, `ANTHROPIC_API_KEY` and a long random `ADMIN_KEY`.
+3. `cp server/.env.example server/.env` and fill in `MONGODB_URI`, `ANTHROPIC_API_KEY`, `JWT_SECRET` (make one with `openssl rand -hex 32`) and `ADMIN_SIGNUP_CODE` (a secret you invent).
 4. In the VS Code terminal:
    ```
    npm run install:all     # installs root, server and client; creates package-lock.json files
    npm run seed            # loads the 190 starter entries into MongoDB
    npm run dev             # server on :4000, client on :5173
    ```
-5. Open http://localhost:5173. Admin: http://localhost:5173/#admin.
+5. Open http://localhost:5173. Create your admin account at http://localhost:5173/admin (tab "Create admin account", with the `ADMIN_SIGNUP_CODE`).
 
 ## 2. Git
 ```
@@ -29,7 +29,7 @@ Create a GitHub repo, push, and commit the generated `package-lock.json` files.
 
 ## 3. Deploy the API on Render
 1. New > Blueprint, pick the repo. Render reads `render.yaml` (root directory `server`).
-2. Set the secret variables: `MONGODB_URI`, `ANTHROPIC_API_KEY`, `ADMIN_KEY`, and `CLIENT_ORIGIN` (your Vercel URL, no trailing slash; comma-separate several).
+2. Set the secret variables: `MONGODB_URI`, `ANTHROPIC_API_KEY`, `ADMIN_SIGNUP_CODE`, `JWT_SECRET` (Render can generate it) and `CLIENT_ORIGIN` (your Vercel URL, no trailing slash; comma-separate several). If you update an existing service, add `JWT_SECRET` and `ADMIN_SIGNUP_CODE` by hand.
 3. After deploy, open `https://YOUR-API.onrender.com/api/health`. It should return `{"ok":true}`.
 4. Free Render services sleep after inactivity, so the first message after a quiet period can take about a minute.
 5. In Atlas, make sure the network allowlist lets Render connect.
@@ -38,6 +38,23 @@ Create a GitHub repo, push, and commit the generated `package-lock.json` files.
 1. New Project, import the same repo, set **Root Directory** to `client`. Vite is detected automatically.
 2. Add the environment variable `VITE_API_URL` = your Render URL (no trailing slash).
 3. Deploy, then put the Vercel URL into `CLIENT_ORIGIN` on Render and redeploy the API.
+
+## Dictionary mode, free AI answers and subscriptions
+- **Dictionary answers are always free** and cost nothing to run.
+- **Questions a native speaker already answered** (Approved examples) are answered for everyone, with no AI.
+- **Free AI answers:** each device gets `FREE_AI_USES` (default 5) AI answers, only for questions that match the dictionary.
+- **Subscribe prompt** appears when the free answers are used up, and for any question outside the dictionary.
+- **A pass** (`PASS_PRICE_NGN`, default 1000 naira, for `PASS_DAYS`, default 30) gives unlimited AI answers. Buying again adds days.
+- **If the AI fails** (for example, the Anthropic account has no credit), every user gets dictionary results and nothing is charged against their free answers. The admin Status tab shows this.
+- **Spend guard:** `FREE_DAILY_AI_LIMIT` caps free AI answers across all users each day.
+
+### Set up payments (Paystack)
+1. Create a Paystack account and copy your **test** secret key (`sk_test_...`).
+2. On Render add `PAYSTACK_SECRET_KEY`. Optionally change `PASS_PRICE_NGN` and `PASS_DAYS`.
+3. In Paystack, Settings, API Keys & Webhooks, set the webhook URL to `https://YOUR-API.onrender.com/api/pay/webhook`.
+4. Test with Paystack's test cards on the live site. Check the admin Status tab shows one paid payment and one active subscriber.
+5. When you are ready for real money, finish Paystack's business verification and replace the key with the live one (`sk_live_...`).
+Subscribers can use their pass on another device with their email and the payment reference from the Paystack receipt.
 
 ## How answers are made
 Each message: the server finds matching entries in the `entries` collection (exact Tiv word, word inside a phrase,
@@ -48,3 +65,13 @@ Native speakers tick "Checked" on words in the admin page, and turn good correct
 - Get permission from Tiv Language Learning, Omniglot (Simon Ager) and the Bible Society of Nigeria for their material.
 - Have a native speaker test 50 or more real questions.
 - Keep the health, legal and money warning on the page.
+
+## Accounts
+- Users sign up with name, email and password (8+ characters; the eye button shows or hides the password). Passwords are stored as salted scrypt hashes, never as text.
+- Sign-in gives a 7-day token. Subscribing needs an account, and the pass belongs to the account, so it works on any device.
+- Admin accounts can only be created with the secret `ADMIN_SIGNUP_CODE`. After you have made your admins, remove that variable on Render to switch admin sign-up off.
+- Password reset by email is not built yet. An admin can disable an account in the Users tab.
+- The old `ADMIN_KEY` is only used as the sign-up code if `ADMIN_SIGNUP_CODE` is not set.
+
+## Landing page
+The history text is in `client/src/Landing.jsx` and was written for this site from the sources listed at the bottom of the page. The illustrations are drawn in `client/src/art.jsx`. The logo files are in `client/public/`.

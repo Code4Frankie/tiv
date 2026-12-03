@@ -1,33 +1,42 @@
 import Entry from '../models/Entry.js';
-import { tokenize, escapeRegex } from './normalize.js';
+import { tokenize, norm } from './normalize.js';
 
-const STOP = new Set(['the','and','you','your','are','how','for','not','what','can','this','that','with','who','why','from','have','has','was','will','tell','say','does','did']);
+const STOP = new Set([
+  'the','and','you','your','are','how','for','not','what','can','this','that','with','who','why','from','have','has','was','will',
+  'tell','say','does','did','word','words','mean','means','meaning','translate','english','sentence','know',
+]);
+const SKIP = new Set(['tiv']); // appears in almost every question, so it says nothing about scope
 
-// Exact Tiv headword > word inside a Tiv phrase > Tiv prefix > English word match.
+const plain = (s) => norm(s).replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
+
+// The whole dictionary is kept in memory for a minute (it is small), so matching can use phrases too.
+let cache = { at: 0, rows: [] };
+export const clearDictionaryCache = () => { cache.at = 0; };
+async function allRows() {
+  if (cache.rows.length && Date.now() - cache.at < 60000) return cache.rows;
+  const docs = await Entry.find().select('tiv english verified kTiv kEn tivWords enWords').lean();
+  cache = { at: Date.now(), rows: docs.map((d) => ({ ...d, mainEn: plain(d.kEn.split(' (')[0]) })) };
+  return cache.rows;
+}
+
+// Returns the best matches and topScore. topScore >= 3 means the question is inside the dictionary's scope.
 export async function retrieve(text, limit = 15) {
-  const tokens = tokenize(text);
-  if (!tokens.length) return [];
-  const long = tokens.filter((t) => t.length >= 3);
-  const enTokens = long.filter((t) => !STOP.has(t));
-
-  const or = [{ kTiv: { $in: tokens } }, { tivWords: { $in: tokens } }];
-  if (enTokens.length) or.push({ enWords: { $in: enTokens } });
-  for (const t of long) or.push({ kTiv: new RegExp('^' + escapeRegex(t)) });
-
-  const docs = await Entry.find({ $or: or }).limit(200).lean();
-  const scored = docs.map((d) => {
+  const tokens = tokenize(text).filter((t) => !SKIP.has(t));
+  const msg = ` ${plain(text)} `;
+  const scored = [];
+  for (const d of await allRows()) {
     let score = 0;
     for (const t of tokens) {
-      if (t === d.kTiv) score += 10;
-      else if (d.tivWords.length > 1 && t.length >= 3 && d.tivWords.includes(t)) score += 5;
-      else if (t.length >= 3 && d.kTiv.startsWith(t)) score += 4;
+      const common = STOP.has(t); // common English words must not match Tiv words that happen to look the same ("you")
+      if (t === d.kTiv && !common) score += 10;
+      else if (!common && d.tivWords.length > 1 && t.length >= 3 && d.tivWords.includes(t)) score += 5;
+      else if (!common && t.length >= 3 && d.kTiv.startsWith(t)) score += 4;
       if (t.length >= 3 && !STOP.has(t) && d.enWords.includes(t)) score += 3;
     }
-    return { d, score: score + (d.verified ? 1 : 0) };
-  });
-  return scored
-    .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map((s) => s.d);
+    if (d.mainEn.includes(' ') && msg.includes(` ${d.mainEn} `)) score += 8; // whole English phrase, e.g. "good morning"
+    if (score > 0) scored.push({ d, score: score + (d.verified ? 1 : 0) });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  const top = scored.slice(0, limit);
+  return { entries: top.map((s) => s.d), topScore: top[0]?.score ?? 0 };
 }

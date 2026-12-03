@@ -13,9 +13,21 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
-      - key: ADMIN_KEY
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SIGNUP_CODE
         sync: false
       - key: CLIENT_ORIGIN
         sync: false
       - key: ANTHROPIC_MODEL
         value: claude-sonnet-5-5
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PASS_PRICE_NGN
+        value: 1000
+      - key: PASS_DAYS
+        value: 30
+      - key: FREE_AI_USES
+        value: 5
+      - key: FREE_DAILY_AI_LIMIT
+        value: 100

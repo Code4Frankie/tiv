@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import 'express-async-errors'; // lets async route handlers send errors to the error handler instead of crashing
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -6,8 +7,12 @@ import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
 import publicRoutes from './routes/chat.js';
 import adminRoutes from './routes/admin.js';
+import payRoutes from './routes/pay.js';
+import authRoutes from './routes/auth.js';
+import { attachUser } from './lib/auth.js';
 
-for (const k of ['MONGODB_URI', 'ANTHROPIC_API_KEY', 'ADMIN_KEY']) {
+if (!process.env.ANTHROPIC_API_KEY) console.warn('ANTHROPIC_API_KEY is not set: the app will answer from the dictionary only.');
+for (const k of ['MONGODB_URI', 'JWT_SECRET']) {
   if (!process.env[k]) { console.error(`Missing environment variable ${k}`); process.exit(1); }
 }
 
@@ -17,17 +22,22 @@ app.use(helmet());
 app.use(cors({ origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim()) }));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.use('/api', attachUser); // sets req.user when a valid sign-in token is sent
 
+// Routers with their own body limits are mounted first, so the small chat limit never applies to them.
+app.use('/api/admin', rateLimit({ windowMs: 15 * 60 * 1000, limit: 200 }), adminRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/pay', payRoutes);
 const limiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: Number(process.env.RATE_LIMIT_PER_HOUR || 40), standardHeaders: true, legacyHeaders: false });
 app.use('/api/chat', limiter);
 app.use('/api', publicRoutes);
-app.use('/api/admin', rateLimit({ windowMs: 15 * 60 * 1000, limit: 200 }), adminRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(err.status || 500).json({ error: err.status === 400 ? 'Bad request' : 'Server error' });
 });
 
+if (process.env.JWT_SECRET.length < 16) { console.error('JWT_SECRET must be at least 16 characters.'); process.exit(1); }
 await mongoose.connect(process.env.MONGODB_URI);
 await mongoose.model('Entry').syncIndexes();
 const port = process.env.PORT || 4000;

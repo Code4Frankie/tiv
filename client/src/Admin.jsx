@@ -1,5 +1,24 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { adminApi } from './api.js';
+import { useAuth, PasswordInput } from './auth.jsx';
+
+function Status({ api }) {
+  const [s, setS] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => { api.status().then(setS).catch((e) => setErr(e.message)); }, [api]);
+  if (err) return <p className="err">{err}</p>;
+  if (!s) return <p>Loading...</p>;
+  const ai = s.ai.ok ? 'working' : s.ai.reason === 'no_credit' ? 'NOT WORKING: the Anthropic account has no credit (dictionary mode is on)' : 'NOT WORKING: last request failed (dictionary mode is on)';
+  return (
+    <section className="card">
+      <p><b>AI helper:</b> {ai}{s.ai.at ? ` (last checked ${new Date(s.ai.at).toLocaleString()})` : ' (no request yet)'}</p>
+      <p><b>Free AI answers given today:</b> {s.aiToday} of {s.settings.freeDaily}</p>
+      <p><b>Active subscribers:</b> {s.activeSubscribers} &nbsp; <b>Paid payments:</b> {s.paidPayments} &nbsp; <b>Visitors:</b> {s.visitors} &nbsp; <b>Accounts:</b> {s.users}</p>
+      <p><b>Pass:</b> {'\u20A6'}{s.settings.priceNgn} for {s.settings.passDays} days; {s.settings.freeUses} free AI answers per device</p>
+      <p><b>Payments:</b> {s.paymentsReady ? 'connected' : 'not set up (add PAYSTACK_SECRET_KEY on Render)'}</p>
+    </section>
+  );
+}
 
 function Words({ api }) {
   const [search, setSearch] = useState('');
@@ -73,6 +92,25 @@ function ReviewItem({ item, api, onSaved }) {
   );
 }
 
+function AddExample({ api, onSaved }) {
+  const [q, setQ] = useState('');
+  const [a, setA] = useState('');
+  const [msg, setMsg] = useState('');
+  const submit = async (e) => {
+    e.preventDefault();
+    try { await api.addExample(q, a); setQ(''); setA(''); setMsg('Saved.'); onSaved(); } catch (err) { setMsg(err.message); }
+  };
+  return (
+    <form className="stack card" onSubmit={submit}>
+      <strong>Add an approved question and answer (natural Tiv)</strong>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Question" required />
+      <textarea rows={3} value={a} onChange={(e) => setA(e.target.value)} placeholder="Answer" required />
+      <button className="send">Save example</button>
+      {msg && <span>{msg}</span>}
+    </form>
+  );
+}
+
 function Reviews({ api }) {
   const [items, setItems] = useState([]);
   const [examples, setExamples] = useState([]);
@@ -83,6 +121,7 @@ function Reviews({ api }) {
   useEffect(() => { load(); }, [load]);
   return (
     <section>
+      <AddExample api={api} onSaved={load} />
       <h2>Approved examples ({examples.length}; the latest 20 are used)</h2>
       {examples.map((x) => (
         <div className="card" key={x._id}>
@@ -96,32 +135,99 @@ function Reviews({ api }) {
   );
 }
 
-export default function Admin() {
-  const [key, setKey] = useState(sessionStorage.getItem('adminKey') || '');
-  const [input, setInput] = useState('');
-  const [tab, setTab] = useState('words');
-  const api = useMemo(() => adminApi(key), [key]);
-
-  if (!key) {
-    return (
-      <form className="stack admin" onSubmit={(e) => { e.preventDefault(); sessionStorage.setItem('adminKey', input); setKey(input); }}>
-        <label>Admin key <input type="password" value={input} onChange={(e) => setInput(e.target.value)} required /></label>
-        <button className="send">Open admin</button>
-      </form>
-    );
-  }
+function Users({ api }) {
+  const [users, setUsers] = useState([]);
+  const [err, setErr] = useState('');
+  const load = useCallback(() => api.users().then(setUsers).catch((e) => setErr(e.message)), [api]);
+  useEffect(() => { load(); }, [load]);
   return (
-    <div className="admin">
-      <nav>
-        {['words', 'import', 'reviews'].map((t) => (
+    <section>
+      {err && <p className="err">{err}</p>}
+      <p className="muted">{users.length} accounts (latest 200)</p>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Pass until</th><th>Joined</th><th>Disabled</th></tr></thead>
+          <tbody>
+            {users.map((u) => (
+              <tr key={u._id}>
+                <td>{u.name}</td><td>{u.email}</td><td>{u.role}</td>
+                <td>{u.subscribedUntil ? new Date(u.subscribedUntil).toLocaleDateString() : '-'}</td>
+                <td>{new Date(u.createdAt).toLocaleDateString()}</td>
+                <td><input type="checkbox" checked={!!u.disabled} onChange={async () => { try { await api.setDisabled(u._id, !u.disabled); load(); } catch (e) { setErr(e.message); } }} aria-label={`Disable ${u.email}`} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function AdminGate() {
+  const { user, signIn, signUpAdmin, signOut } = useAuth();
+  const [mode, setMode] = useState('signin');
+  const [f, setF] = useState({ name: '', email: '', password: '', again: '', code: '' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const submit = async (e) => {
+    e.preventDefault(); setErr('');
+    if (mode === 'signup' && f.password !== f.again) return setErr('The two passwords do not match.');
+    setBusy(true);
+    try {
+      if (mode === 'signin') await signIn({ email: f.email, password: f.password });
+      else await signUpAdmin({ name: f.name, email: f.email, password: f.password, code: f.code });
+    } catch (ex) { setErr(ex.message); }
+    setBusy(false);
+  };
+  return (
+    <section className="wrap narrow">
+      <h1 className="page-title">Admin</h1>
+      {user && <p className="err" role="alert">You are signed in as {user.email}, which is not an admin account. <button className="btn small" onClick={signOut}>Sign out</button></p>}
+      <div className="tabs">
+        <button className={mode === 'signin' ? 'on' : ''} onClick={() => setMode('signin')}>Admin sign in</button>
+        <button className={mode === 'signup' ? 'on' : ''} onClick={() => setMode('signup')}>Create admin account</button>
+      </div>
+      <form className="card form-card stack" onSubmit={submit}>
+        {mode === 'signup' && (
+          <div className="field"><label htmlFor="ad-name">Your name</label>
+            <input id="ad-name" required minLength={2} maxLength={80} value={f.name} onChange={set('name')} autoComplete="name" /></div>
+        )}
+        <div className="field"><label htmlFor="ad-email">Email</label>
+          <input id="ad-email" type="email" required value={f.email} onChange={set('email')} autoComplete="email" /></div>
+        <PasswordInput id="ad-pw" label="Password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} hint={mode === 'signup' ? 'At least 8 characters.' : ''} value={f.password} onChange={set('password')} />
+        {mode === 'signup' && (
+          <>
+            <PasswordInput id="ad-pw2" label="Type the password again" autoComplete="new-password" value={f.again} onChange={set('again')} />
+            <PasswordInput id="ad-code" label="Admin sign-up code" autoComplete="off" hint="The secret code set on the server (ADMIN_SIGNUP_CODE)." value={f.code} onChange={set('code')} />
+          </>
+        )}
+        {err && <p className="err" role="alert">{err}</p>}
+        <button className="btn primary big" disabled={busy}>{busy ? 'Please wait...' : mode === 'signin' ? 'Sign in' : 'Create admin account'}</button>
+      </form>
+    </section>
+  );
+}
+
+export default function Admin() {
+  const { user, ready } = useAuth();
+  const [tab, setTab] = useState('status');
+  const api = useMemo(() => adminApi(), []);
+  if (!ready) return <section className="wrap"><p>Loading...</p></section>;
+  if (!user || user.role !== 'admin') return <AdminGate />;
+  return (
+    <section className="wrap admin">
+      <h1 className="page-title">Admin</h1>
+      <nav className="tabs" aria-label="Admin sections">
+        {['status', 'words', 'import', 'reviews', 'users'].map((t) => (
           <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>
         ))}
-        <button onClick={() => { sessionStorage.removeItem('adminKey'); setKey(''); }}>Sign out</button>
-        <a href="#">Back to chat</a>
       </nav>
+      {tab === 'status' && <Status api={api} />}
       {tab === 'words' && <Words api={api} />}
       {tab === 'import' && <Import api={api} />}
       {tab === 'reviews' && <Reviews api={api} />}
-    </div>
+      {tab === 'users' && <Users api={api} />}
+    </section>
   );
 }
