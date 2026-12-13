@@ -17,7 +17,9 @@ export function Header() {
         </Link>
         <nav aria-label="Main">
           <a href="/#history">History</a>
-          <Link to="/chat">Dictionary and chat</Link>
+          <a href="/#contribute">Add words</a>
+          <a href="/#community">Community</a>
+          <Link to="/chat">Chat</Link>
           <a href="/#partner">Partner</a>
           {user ? (
             <>

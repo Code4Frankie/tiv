@@ -15,7 +15,7 @@ const num = (key, fallback) => {
 export const settings = () => ({
   freeUses: num('FREE_AI_USES', 5),          // free AI answers per device, in total
   freeDaily: num('FREE_DAILY_AI_LIMIT', 100), // free AI answers across all users per day
-  priceNgn: num('PASS_PRICE_NGN', 1000),     // price of one pass in naira
+  priceNgn: num('PASS_PRICE_NGN', 400),      // price of one pass in naira
   passDays: num('PASS_DAYS', 30),            // days one pass lasts
 });
 

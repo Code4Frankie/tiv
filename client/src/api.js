@@ -50,7 +50,44 @@ export const sendFeedback = (f) => req('/feedback', { method: 'POST', body: body
 export const startPayment = () => req('/pay/start', { method: 'POST', body: body({}) });
 export const verifyPayment = (reference) => req('/pay/verify', { method: 'POST', body: body({ reference }) });
 
+export const words = {
+  today: () => req('/words/today'),
+  pending: () => req('/words/pending'),
+  leaders: () => req('/words/leaders'),
+  submit: (tiv, english) => req('/words', { method: 'POST', body: body({ tiv, english }) }),
+  agree: (id) => req(`/words/${id}/agree`, { method: 'POST', body: '{}' }),
+};
+
+export const posts = {
+  list: (before) => req(`/posts${before ? `?before=${encodeURIComponent(before)}` : ''}`),
+  get: (id) => req(`/posts/${id}`),
+  create: (p) => req('/posts', { method: 'POST', body: body(p) }),
+  reply: (id, p) => req(`/posts/${id}/replies`, { method: 'POST', body: body(p) }),
+  like: (id) => req(`/posts/${id}/like`, { method: 'POST', body: '{}' }),
+  report: (id) => req(`/posts/${id}/report`, { method: 'POST', body: '{}' }),
+  remove: (id) => req(`/posts/${id}`, { method: 'DELETE' }),
+};
+
+// Photos and voice notes are sent as the raw file, one at a time (members only).
+export async function uploadMedia(blob) {
+  const token = tokenStore.get();
+  const res = await fetch(`${BASE}/api/media`, {
+    method: 'POST',
+    headers: { 'Content-Type': blob.type, 'X-Visitor-Id': visitorId(), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: blob,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Upload failed');
+  return data;
+}
+export const mediaUrl = (id) => `${BASE}/api/media/${id}`;
+
 export const adminApi = () => ({
+  contributions: (status = 'pending') => req(`/admin/contributions?status=${status}`),
+  acceptContribution: (id) => req(`/admin/contributions/${id}/accept`, { method: 'POST', body: '{}' }),
+  rejectContribution: (id) => req(`/admin/contributions/${id}/reject`, { method: 'POST', body: '{}' }),
+  posts: (filter = 'reported') => req(`/admin/posts?filter=${filter}`),
+  setPostStatus: (id, status) => req(`/admin/posts/${id}`, { method: 'PATCH', body: body({ status }) }),
   status: () => req('/admin/status'),
   users: () => req('/admin/users'),
   setDisabled: (id, disabled) => req(`/admin/users/${id}`, { method: 'PATCH', body: body({ disabled }) }),

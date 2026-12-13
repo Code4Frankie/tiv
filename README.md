@@ -44,7 +44,7 @@ Create a GitHub repo, push, and commit the generated `package-lock.json` files.
 - **Questions a native speaker already answered** (Approved examples) are answered for everyone, with no AI.
 - **Free AI answers:** each device gets `FREE_AI_USES` (default 5) AI answers, only for questions that match the dictionary.
 - **Subscribe prompt** appears when the free answers are used up, and for any question outside the dictionary.
-- **A pass** (`PASS_PRICE_NGN`, default 1000 naira, for `PASS_DAYS`, default 30) gives unlimited AI answers. Buying again adds days.
+- **A pass** (`PASS_PRICE_NGN`, default 400 naira, for `PASS_DAYS`, default 30) gives unlimited AI answers. Buying again adds days.
 - **If the AI fails** (for example, the Anthropic account has no credit), every user gets dictionary results and nothing is charged against their free answers. The admin Status tab shows this.
 - **Spend guard:** `FREE_DAILY_AI_LIMIT` caps free AI answers across all users each day.
 
@@ -75,3 +75,13 @@ Native speakers tick "Checked" on words in the admin page, and turn good correct
 
 ## Landing page
 The history text is in `client/src/Landing.jsx` and was written for this site from the sources listed at the bottom of the page. The illustrations are drawn in `client/src/art.jsx`. The logo files are in `client/public/`.
+
+## Community: words and discussion
+- **Add words (no sign-in, no subscription needed).** Anyone can suggest a Tiv word with its meaning. Each different person who suggests or agrees with the same meaning is one match. A word joins the dictionary (marked unchecked) when `COMMUNITY_ACCEPT_AT` (default 3) different people match.
+- **Least matches are dropped.** When one meaning is accepted, rival meanings with half its matches or fewer are rejected. If a word already has 5 competing meanings, the one with the fewest matches (if it has just one) is replaced by a new suggestion. A suggestion that never gets enough matches expires after `COMMUNITY_EXPIRE_DAYS` (default 60). Two meanings that each reach 3 matches are both kept, because Tiv words can have more than one meaning.
+- **Admin Community tab** lets you accept or reject any suggestion by hand.
+- **Discussion on the home page.** Anyone can start a topic or reply with text. Signed-in members can also add a photo or a voice note (2 files, 2 MB each). Photos are shrunk in the browser before upload.
+- **Safety:** links and email addresses are blocked, three different reports hide a post until an admin looks at it, and the admin Posts tab can show, hide or delete posts.
+- **Where files are kept:** photos and voice notes are stored in MongoDB. The free Atlas plan holds 512 MB, so check the size now and then, or move media to a storage service when you grow.
+- **Word of the day** and **Top contributors** are on the home page to give people a reason to return.
+- Set `USE_PUBLIC_DNS=1` in `server/.env` if MongoDB gives a `querySrv ECONNREFUSED` error on your own computer.

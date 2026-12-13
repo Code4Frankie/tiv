@@ -24,7 +24,7 @@ services:
       - key: PAYSTACK_SECRET_KEY
         sync: false
       - key: PASS_PRICE_NGN
-        value: 1000
+        value: 400
       - key: PASS_DAYS
         value: 30
       - key: FREE_AI_USES

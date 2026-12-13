@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from './router.jsx';
 import { useAuth } from './auth.jsx';
 import { GenealogyArt, FarmArt } from './art.jsx';
+import { WordOfDay, AddWords, Discussion } from './Community.jsx';
 
 const WORDS = [
   ['Iyange', 'sun'], ['Uagh', 'river'], ['Kon', 'tree'], ['Iyol', 'yam'], ['Dooshima', 'love'],
@@ -11,8 +12,8 @@ const WORDS = [
 const FEATURES = [
   ['Free dictionary', 'Look up Tiv and English words at no cost, any time.'],
   ['Ask in Tiv', 'Chat in Tiv or English. The AI helper replies in Tiv and says when it is not sure.'],
+  ['Built by the community', 'Anyone can add words and meanings, and join the discussion. No sign-in is needed to add a word.'],
   ['Checked by speakers', 'Tiv speakers review the words and answers, and every correction makes it better.'],
-  ['A simple pass', 'Try a few free AI answers, then a small pass gives you unlimited use.'],
 ];
 
 const SOURCES = [
@@ -25,7 +26,8 @@ const SOURCES = [
 ];
 
 export default function Landing() {
-  const { user } = useAuth();
+  const { user, access } = useAuth();
+  const price = access?.priceNgn ?? 400;
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView(), 50);
@@ -55,15 +57,19 @@ export default function Landing() {
         {FEATURES.map(([t, d]) => (
           <article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>
         ))}
+        <article className="card"><h3>AI answers for ₦{price} a month</h3><p>Try a few free AI answers, then a small monthly pass gives you unlimited use. The dictionary is always free.</p></article>
       </section>
 
       <section className="wrap" aria-label="A few Tiv words">
+        <WordOfDay />
         <h2>A few words to start</h2>
         <p className="muted">From our community word lists, which Tiv speakers are still checking.</p>
         <ul className="words">
           {WORDS.map(([tiv, en]) => <li key={tiv}><strong>{tiv}</strong><span>{en}</span></li>)}
         </ul>
       </section>
+
+      <AddWords />
 
       <div className="anger wide" role="presentation" />
 
@@ -166,6 +172,8 @@ export default function Landing() {
           <ul>{SOURCES.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer">{t}</a></li>)}</ul>
         </aside>
       </section>
+
+      <Discussion />
 
       <div className="anger wide" role="presentation" />
 

@@ -2,6 +2,10 @@ import { Router } from 'express';
 import express from 'express';
 import { requireAdmin } from '../lib/auth.js';
 import User from '../models/User.js';
+import Contribution from '../models/Contribution.js';
+import Post from '../models/Post.js';
+import Media from '../models/Media.js';
+import { acceptContribution } from '../lib/community.js';
 import Entry from '../models/Entry.js';
 import Feedback from '../models/Feedback.js';
 import Example from '../models/Example.js';
@@ -20,14 +24,16 @@ router.use(express.json({ limit: '2mb' }));
 router.use(requireAdmin);
 
 router.get('/status', async (_req, res) => {
-  const [aiToday, activeSubscribers, paidPayments, visitors, users] = await Promise.all([
+  const [aiToday, activeSubscribers, paidPayments, visitors, users, pendingWords, topics] = await Promise.all([
     todayAiCalls(),
     Subscription.countDocuments({ expiresAt: { $gt: new Date() } }),
     Payment.countDocuments({ status: 'paid' }),
     Visitor.countDocuments(),
     User.countDocuments(),
+    Contribution.countDocuments({ status: 'pending' }),
+    Post.countDocuments({ kind: 'topic', status: 'visible' }),
   ]);
-  res.json({ ai: aiHealth, aiToday, activeSubscribers, paidPayments, visitors, users, settings: settings(), paymentsReady: !!process.env.PAYSTACK_SECRET_KEY });
+  res.json({ ai: aiHealth, aiToday, activeSubscribers, paidPayments, visitors, users, pendingWords, topics, settings: settings(), paymentsReady: !!process.env.PAYSTACK_SECRET_KEY });
 });
 
 router.get('/users', async (_req, res) => {
@@ -42,6 +48,39 @@ router.patch('/users/:id', async (req, res) => {
   const u = await User.findByIdAndUpdate(req.params.id, { disabled: !!req.body?.disabled }, { new: true }).select('name email disabled');
   if (!u) return res.status(404).json({ error: 'Not found' });
   res.json(u);
+});
+
+router.get('/contributions', async (req, res) => {
+  const status = ['pending', 'accepted', 'rejected', 'expired'].includes(req.query.status) ? req.query.status : 'pending';
+  const items = await Contribution.find({ status }).sort({ count: -1, createdAt: -1 }).limit(150).select('tiv english count status reason createdAt contributors.name').lean();
+  res.json(items);
+});
+
+router.post('/contributions/:id/accept', async (req, res) => {
+  const c = await Contribution.findById(req.params.id);
+  if (!c) return res.status(404).json({ error: 'Not found' });
+  await acceptContribution(c);
+  res.json({ ok: true });
+});
+
+router.post('/contributions/:id/reject', async (req, res) => {
+  await Contribution.updateOne({ _id: req.params.id }, { status: 'rejected', reason: 'Rejected by an admin' });
+  res.json({ ok: true });
+});
+
+router.get('/posts', async (req, res) => {
+  const filter = req.query.filter === 'all' ? {} : { $or: [{ status: 'hidden' }, { 'reports.0': { $exists: true }, status: 'visible' }] };
+  const items = await Post.find({ ...filter, status: { $ne: 'deleted' } }).sort({ updatedAt: -1 }).limit(100).lean();
+  res.json(items.map((p) => ({ id: String(p._id), kind: p.kind, title: p.title, body: p.body, authorName: p.authorName, status: p.status, reports: p.reports.length, media: p.media.length, createdAt: p.createdAt })));
+});
+
+router.patch('/posts/:id', async (req, res) => {
+  const status = req.body?.status;
+  if (!['visible', 'hidden', 'deleted'].includes(status)) return res.status(400).json({ error: 'Bad status' });
+  const p = await Post.findByIdAndUpdate(req.params.id, { status, ...(status === 'visible' ? { reports: [] } : {}) }, { new: true }).lean();
+  if (!p) return res.status(404).json({ error: 'Not found' });
+  if (status === 'deleted' && p.media?.length) await Media.deleteMany({ _id: { $in: p.media.map((m) => m.id) } });
+  res.json({ ok: true });
 });
 
 router.get('/entries', async (req, res) => {

@@ -12,7 +12,7 @@ const plain = (s) => norm(s).replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
 // The whole dictionary is kept in memory for a minute (it is small), so matching can use phrases too.
 let cache = { at: 0, rows: [] };
 export const clearDictionaryCache = () => { cache.at = 0; };
-async function allRows() {
+export async function allRows() {
   if (cache.rows.length && Date.now() - cache.at < 60000) return cache.rows;
   const docs = await Entry.find().select('tiv english verified kTiv kEn tivWords enWords').lean();
   cache = { at: Date.now(), rows: docs.map((d) => ({ ...d, mainEn: plain(d.kEn.split(' (')[0]) })) };

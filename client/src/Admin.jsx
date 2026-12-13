@@ -14,6 +14,7 @@ function Status({ api }) {
       <p><b>AI helper:</b> {ai}{s.ai.at ? ` (last checked ${new Date(s.ai.at).toLocaleString()})` : ' (no request yet)'}</p>
       <p><b>Free AI answers given today:</b> {s.aiToday} of {s.settings.freeDaily}</p>
       <p><b>Active subscribers:</b> {s.activeSubscribers} &nbsp; <b>Paid payments:</b> {s.paidPayments} &nbsp; <b>Visitors:</b> {s.visitors} &nbsp; <b>Accounts:</b> {s.users}</p>
+      <p><b>Words waiting for matches:</b> {s.pendingWords} &nbsp; <b>Discussion topics:</b> {s.topics}</p>
       <p><b>Pass:</b> {'\u20A6'}{s.settings.priceNgn} for {s.settings.passDays} days; {s.settings.freeUses} free AI answers per device</p>
       <p><b>Payments:</b> {s.paymentsReady ? 'connected' : 'not set up (add PAYSTACK_SECRET_KEY on Render)'}</p>
     </section>
@@ -135,6 +136,69 @@ function Reviews({ api }) {
   );
 }
 
+function Community({ api }) {
+  const [status, setStatus] = useState('pending');
+  const [items, setItems] = useState([]);
+  const [err, setErr] = useState('');
+  const load = useCallback(() => api.contributions(status).then(setItems).catch((e) => setErr(e.message)), [api, status]);
+  useEffect(() => { load(); }, [load]);
+  const act = async (fn, id) => { try { await fn(id); load(); } catch (e) { setErr(e.message); } };
+  return (
+    <section>
+      <div className="tabs">
+        {['pending', 'accepted', 'rejected', 'expired'].map((t) => <button key={t} className={status === t ? 'on' : ''} onClick={() => setStatus(t)}>{t}</button>)}
+      </div>
+      {err && <p className="err">{err}</p>}
+      <div className="scroll">
+        <table>
+          <thead><tr><th>Tiv</th><th>Meaning</th><th>Matches</th><th>Contributors</th><th>{status === 'pending' ? 'Action' : 'Note'}</th></tr></thead>
+          <tbody>
+            {items.map((c) => (
+              <tr key={c._id}>
+                <td>{c.tiv}</td><td>{c.english}</td><td>{c.count}</td>
+                <td>{(c.contributors || []).map((x) => x.name).join(', ')}</td>
+                <td>{status === 'pending'
+                  ? <><button className="btn small" onClick={() => act(api.acceptContribution, c._id)}>Accept</button> <button className="btn small" onClick={() => act(api.rejectContribution, c._id)}>Reject</button></>
+                  : c.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {items.length === 0 && <p className="muted">Nothing here.</p>}
+    </section>
+  );
+}
+
+function Moderation({ api }) {
+  const [filter, setFilter] = useState('reported');
+  const [items, setItems] = useState([]);
+  const [err, setErr] = useState('');
+  const load = useCallback(() => api.posts(filter).then(setItems).catch((e) => setErr(e.message)), [api, filter]);
+  useEffect(() => { load(); }, [load]);
+  const set = async (id, status) => { try { await api.setPostStatus(id, status); load(); } catch (e) { setErr(e.message); } };
+  return (
+    <section>
+      <div className="tabs">
+        <button className={filter === 'reported' ? 'on' : ''} onClick={() => setFilter('reported')}>reported or hidden</button>
+        <button className={filter === 'all' ? 'on' : ''} onClick={() => setFilter('all')}>latest</button>
+      </div>
+      {err && <p className="err">{err}</p>}
+      {items.map((p) => (
+        <div className="card" key={p.id}>
+          <small>{p.kind} by {p.authorName} &middot; {new Date(p.createdAt).toLocaleString()} &middot; {p.status} &middot; {p.reports} report(s) &middot; {p.media} file(s)</small>
+          {p.title && <p><b>{p.title}</b></p>}
+          <p>{p.body}</p>
+          <button className="btn small" onClick={() => set(p.id, 'visible')}>Show</button>{' '}
+          <button className="btn small" onClick={() => set(p.id, 'hidden')}>Hide</button>{' '}
+          <button className="btn small" onClick={() => set(p.id, 'deleted')}>Delete</button>
+        </div>
+      ))}
+      {items.length === 0 && <p className="muted">Nothing to review.</p>}
+    </section>
+  );
+}
+
 function Users({ api }) {
   const [users, setUsers] = useState([]);
   const [err, setErr] = useState('');
@@ -219,12 +283,14 @@ export default function Admin() {
     <section className="wrap admin">
       <h1 className="page-title">Admin</h1>
       <nav className="tabs" aria-label="Admin sections">
-        {['status', 'words', 'import', 'reviews', 'users'].map((t) => (
+        {['status', 'words', 'community', 'posts', 'import', 'reviews', 'users'].map((t) => (
           <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>
         ))}
       </nav>
       {tab === 'status' && <Status api={api} />}
       {tab === 'words' && <Words api={api} />}
+      {tab === 'community' && <Community api={api} />}
+      {tab === 'posts' && <Moderation api={api} />}
       {tab === 'import' && <Import api={api} />}
       {tab === 'reviews' && <Reviews api={api} />}
       {tab === 'users' && <Users api={api} />}
