@@ -166,3 +166,12 @@ label.file{cursor:pointer}
 .thread{margin-top:12px;padding-left:14px;border-left:3px solid var(--tint)}
 .thread .post{border-bottom:1px solid var(--line);margin-bottom:6px}
 @media (max-width:760px){.split.top{grid-template-columns:1fr}}
+
+/* Hero picture and discussion header */
+.hero-figure{margin:0;justify-self:stretch}
+.hero-art{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(22,26,23,.25);border:4px solid #fff;aspect-ratio:1000/713;object-fit:cover}
+.disc-head{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center;margin-bottom:6px}
+.disc-head .wod{margin:0;width:100%;max-width:none;padding:14px 16px}
+.disc-head .wod-word{font-size:clamp(1.8rem,4vw,2.3rem)}
+@media (max-width:760px){.disc-head{grid-template-columns:1fr}.hero-figure{order:-1}}
+.wod .btn{margin-top:8px}

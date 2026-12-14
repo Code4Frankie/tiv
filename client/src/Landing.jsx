@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from './router.jsx';
 import { useAuth } from './auth.jsx';
 import { GenealogyArt, FarmArt } from './art.jsx';
-import { WordOfDay, AddWords, Discussion } from './Community.jsx';
+import { AddWords, Discussion } from './Community.jsx';
 
 const WORDS = [
   ['Iyange', 'sun'], ['Uagh', 'river'], ['Kon', 'tree'], ['Iyol', 'yam'], ['Dooshima', 'love'],
@@ -49,9 +49,14 @@ export default function Landing() {
               {!user && <Link to="/signup" className="btn big">Create a free account</Link>}
             </div>
           </div>
-          <img className="hero-logo" src="/logo.png" alt="Tivpeople logo: a tree growing from a striped basket" width="420" height="420" />
+          <figure className="hero-figure">
+            <img className="hero-art" src="/hero.jpg" width="1000" height="713" fetchpriority="high"
+              alt="Painting of four Tiv women dancing in black-and-white striped cloth in front of thatched huts" />
+          </figure>
         </div>
       </section>
+
+      <Discussion />
 
       <section className="wrap features" aria-label="What you can do">
         {FEATURES.map(([t, d]) => (
@@ -61,7 +66,6 @@ export default function Landing() {
       </section>
 
       <section className="wrap" aria-label="A few Tiv words">
-        <WordOfDay />
         <h2>A few words to start</h2>
         <p className="muted">From our community word lists, which Tiv speakers are still checking.</p>
         <ul className="words">
@@ -172,8 +176,6 @@ export default function Landing() {
           <ul>{SOURCES.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer">{t}</a></li>)}</ul>
         </aside>
       </section>
-
-      <Discussion />
 
       <div className="anger wide" role="presentation" />
 

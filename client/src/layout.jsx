@@ -16,9 +16,9 @@ export function Header() {
           <span className="brand-text"><strong>Tiv Assistant - Wasem</strong><small>Learn and speak Tiv</small></span>
         </Link>
         <nav aria-label="Main">
-          <a href="/#history">History</a>
-          <a href="/#contribute">Add words</a>
           <a href="/#community">Community</a>
+          <a href="/#contribute">Add words</a>
+          <a href="/#history">History</a>
           <Link to="/chat">Chat</Link>
           <a href="/#partner">Partner</a>
           {user ? (

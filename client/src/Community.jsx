@@ -18,7 +18,7 @@ export function WordOfDay() {
   useEffect(() => { words.today().then((r) => setW(r.word)).catch(() => setW(null)); }, []);
   if (!w) return null;
   return (
-    <div className="wod card">
+    <div className="wod card" aria-label="Word of the day">
       <p className="eyebrow">Word of the day</p>
       <p className="wod-word">{w.tiv}</p>
       <p className="wod-mean">{w.english}</p>
@@ -291,8 +291,13 @@ export function Discussion() {
 
   return (
     <section id="community" className="wrap">
-      <h2>Community discussion</h2>
-      <p className="lead">Share a proverb, ask how to say something, tell a story, or help someone learn. Everyone is welcome.</p>
+      <div className="disc-head">
+        <div>
+          <h2>Community discussion</h2>
+          <p className="lead">Share a proverb, ask how to say something, tell a story, or help someone learn. Everyone is welcome.</p>
+        </div>
+        <WordOfDay />
+      </div>
       <div className="card">
         <h3>Start a topic</h3>
         <Composer onSubmit={create} withTitle label="Your message" placeholder="Write in Tiv or English" />
