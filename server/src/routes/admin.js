@@ -13,6 +13,7 @@ import { importEntries, parseLines } from '../lib/importer.js';
 import { escapeRegex, norm } from '../lib/normalize.js';
 import { clearDictionaryCache } from '../lib/retrieve.js';
 import { aiHealth } from '../lib/status.js';
+import { mailMode } from '../lib/mailer.js';
 import { todayAiCalls, settings } from '../lib/access.js';
 import Subscription from '../models/Subscription.js';
 import Payment from '../models/Payment.js';
@@ -33,7 +34,7 @@ router.get('/status', async (_req, res) => {
     Contribution.countDocuments({ status: 'pending' }),
     Post.countDocuments({ kind: 'topic', status: 'visible' }),
   ]);
-  res.json({ ai: aiHealth, aiToday, activeSubscribers, paidPayments, visitors, users, pendingWords, topics, settings: settings(), paymentsReady: !!process.env.PAYSTACK_SECRET_KEY });
+  res.json({ ai: aiHealth, aiToday, activeSubscribers, paidPayments, visitors, users, pendingWords, topics, email: mailMode(), settings: settings(), paymentsReady: !!process.env.PAYSTACK_SECRET_KEY });
 });
 
 router.get('/users', async (_req, res) => {

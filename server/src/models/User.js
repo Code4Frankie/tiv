@@ -9,6 +9,8 @@ export default mongoose.model(
       passwordHash: { type: String, required: true },
       role: { type: String, enum: ['user', 'admin'], default: 'user' },
       disabled: { type: Boolean, default: false },
+      emailVerified: { type: Boolean, default: false },
+      passwordChangedAt: Date,
     },
     { timestamps: true }
   )

@@ -70,7 +70,9 @@ Native speakers tick "Checked" on words in the admin page, and turn good correct
 - Users sign up with name, email and password (8+ characters; the eye button shows or hides the password). Passwords are stored as salted scrypt hashes, never as text.
 - Sign-in gives a 7-day token. Subscribing needs an account, and the pass belongs to the account, so it works on any device.
 - Admin accounts can only be created with the secret `ADMIN_SIGNUP_CODE`. After you have made your admins, remove that variable on Render to switch admin sign-up off.
-- Password reset by email is not built yet. An admin can disable an account in the Users tab.
+- **Email confirmation:** a new account must open the link in a confirmation email (valid 24 hours) before it can sign in. Admin accounts made with the sign-up code skip this. Set `REQUIRE_VERIFIED_EMAIL=0` to let unconfirmed accounts sign in. Accounts that existed before this feature are trusted.
+- **Password reset:** "Forgot your password?" emails a one-time link (valid 1 hour). Using it signs the person in and ends all older sessions.
+- An admin can disable an account in the Users tab.
 - The old `ADMIN_KEY` is only used as the sign-up code if `ADMIN_SIGNUP_CODE` is not set.
 
 ## Landing page
@@ -85,3 +87,12 @@ The history text is in `client/src/Landing.jsx` and was written for this site fr
 - **Where files are kept:** photos and voice notes are stored in MongoDB. The free Atlas plan holds 512 MB, so check the size now and then, or move media to a storage service when you grow.
 - **Word of the day** and **Top contributors** are on the home page to give people a reason to return.
 - Set `USE_PUBLIC_DNS=1` in `server/.env` if MongoDB gives a `querySrv ECONNREFUSED` error on your own computer.
+
+## Email setup (needed for confirmation and password reset)
+Render's free plan blocks the usual email ports (SMTP 25, 465, 587), so this app sends email through a provider's web API.
+1. **Brevo (easiest start).** Create an account, go to SMTP & API, then API Keys, and make a key. Under Senders, add and verify the address you will send from (for example `info@frankiecode.org.ng`). Set on Render: `BREVO_API_KEY` and `EMAIL_FROM` as `Tiv Assistant - Wasem <info@frankiecode.org.ng>`.
+2. **Resend (when your domain DNS is ready).** Verify `frankiecode.org.ng` in Resend, make an API key, and set `RESEND_API_KEY` and `EMAIL_FROM`.
+3. The sender in `EMAIL_FROM` must be one your provider has verified, or emails are rejected. Use only one provider's key.
+4. If no key is set, the server prints a warning, new accounts are NOT email-verified, and reset emails cannot be sent. The admin Status tab shows the email state.
+5. **While developing,** put `EMAIL_DEBUG_LOG=1` in `server/.env`. The email, with its link, is printed in the terminal instead of being sent. Do not set it on Render.
+Also check the spam folder when testing, and check each provider's current free daily limit.

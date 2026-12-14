@@ -16,6 +16,7 @@ function Status({ api }) {
       <p><b>Active subscribers:</b> {s.activeSubscribers} &nbsp; <b>Paid payments:</b> {s.paidPayments} &nbsp; <b>Visitors:</b> {s.visitors} &nbsp; <b>Accounts:</b> {s.users}</p>
       <p><b>Words waiting for matches:</b> {s.pendingWords} &nbsp; <b>Discussion topics:</b> {s.topics}</p>
       <p><b>Pass:</b> {'\u20A6'}{s.settings.priceNgn} for {s.settings.passDays} days; {s.settings.freeUses} free AI answers per device</p>
+      <p><b>Email:</b> {s.email === 'off' ? 'NOT SET UP: new accounts are not being verified and password reset emails cannot be sent (add BREVO_API_KEY or RESEND_API_KEY on Render)' : s.email === 'console' ? 'development mode (emails are printed in the server console)' : `sending through ${s.email}`}</p>
       <p><b>Payments:</b> {s.paymentsReady ? 'connected' : 'not set up (add PAYSTACK_SECRET_KEY on Render)'}</p>
     </section>
   );

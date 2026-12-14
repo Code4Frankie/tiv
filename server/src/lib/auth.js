@@ -29,8 +29,10 @@ export async function attachUser(req, _res, next) {
   if (token) {
     try {
       const payload = jwt.verify(token, process.env.JWT_SECRET);
-      const u = await User.findById(payload.sub).select('name email role disabled').lean();
-      if (u && !u.disabled) req.user = u;
+      const u = await User.findById(payload.sub).select('name email role disabled passwordChangedAt').lean();
+      // A token made before the last password change is no longer valid.
+      const stale = u?.passwordChangedAt && payload.iat < Math.floor(+u.passwordChangedAt / 1000);
+      if (u && !u.disabled && !stale) req.user = u;
     } catch { /* invalid or expired token: treated as signed out */ }
   }
   next();

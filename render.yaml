@@ -31,3 +31,13 @@ services:
         value: 5
       - key: FREE_DAILY_AI_LIMIT
         value: 100
+      - key: BREVO_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_REPLY_TO
+        value: info@frankiecode.org.ng
+      - key: REQUIRE_VERIFIED_EMAIL
+        value: 1

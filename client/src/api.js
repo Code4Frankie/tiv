@@ -34,7 +34,7 @@ async function req(path, opts = {}) {
     },
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Request failed');
+  if (!res.ok) { const e = new Error(data.error || 'Request failed'); e.code = data.code; throw e; }
   return data;
 }
 const body = (o) => JSON.stringify(o);
@@ -44,6 +44,10 @@ export const auth = {
   signIn: (b) => req('/auth/signin', { method: 'POST', body: body(b) }),
   signUp: (b) => req('/auth/signup', { method: 'POST', body: body(b) }),
   signUpAdmin: (b) => req('/auth/signup-admin', { method: 'POST', body: body(b) }),
+  verifyEmail: (token) => req('/auth/verify-email', { method: 'POST', body: body({ token }) }),
+  resendVerification: (email) => req('/auth/resend-verification', { method: 'POST', body: body({ email }) }),
+  forgotPassword: (email) => req('/auth/forgot-password', { method: 'POST', body: body({ email }) }),
+  resetPassword: (token, password) => req('/auth/reset-password', { method: 'POST', body: body({ token, password }) }),
 };
 export const chat = (message, history) => req('/chat', { method: 'POST', body: body({ message, history }) });
 export const sendFeedback = (f) => req('/feedback', { method: 'POST', body: body(f) });

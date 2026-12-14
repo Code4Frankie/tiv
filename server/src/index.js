@@ -14,6 +14,8 @@ import wordsRoutes from './routes/words.js';
 import postsRoutes from './routes/posts.js';
 import mediaRoutes from './routes/media.js';
 import { maintenance } from './lib/community.js';
+import User from './models/User.js';
+import { mailMode } from './lib/mailer.js';
 import { attachUser } from './lib/auth.js';
 
 if (!process.env.ANTHROPIC_API_KEY) console.warn('ANTHROPIC_API_KEY is not set: the app will answer from the dictionary only.');
@@ -50,6 +52,9 @@ app.use((err, _req, res, _next) => {
 if (process.env.JWT_SECRET.length < 16) { console.error('JWT_SECRET must be at least 16 characters.'); process.exit(1); }
 await mongoose.connect(process.env.MONGODB_URI);
 await mongoose.model('Entry').syncIndexes();
+// Accounts made before email checking existed are trusted as they are.
+await User.updateMany({ emailVerified: { $exists: false } }, { $set: { emailVerified: true } });
+if (mailMode() === 'off') console.warn('Email is not set up (no BREVO_API_KEY or RESEND_API_KEY): new accounts are NOT being email-verified and password reset emails cannot be sent.');
 const port = process.env.PORT || 4000;
 app.listen(port, () => console.log(`API listening on ${port}`));
 setTimeout(() => maintenance().catch((e) => console.error('maintenance:', e.message)), 15000);

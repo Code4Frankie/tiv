@@ -5,7 +5,7 @@ import { Header, Footer } from './layout.jsx';
 import Landing from './Landing.jsx';
 import Chat from './Chat.jsx';
 import Admin from './Admin.jsx';
-import { SignIn, SignUp } from './AuthPages.jsx';
+import { SignIn, SignUp, VerifyEmail, ForgotPassword, ResetPassword } from './AuthPages.jsx';
 
 function Pages() {
   const path = usePath().replace(/\/+$/, '') || '/';
@@ -13,6 +13,9 @@ function Pages() {
   if (path === '/chat') return <Chat />;
   if (path === '/signin') return <SignIn />;
   if (path === '/signup') return <SignUp />;
+  if (path === '/verify-email') return <VerifyEmail />;
+  if (path === '/forgot-password') return <ForgotPassword />;
+  if (path === '/reset-password') return <ResetPassword />;
   if (path === '/admin') return <Admin />;
   return <Landing />;
 }

@@ -24,7 +24,9 @@ export function AuthProvider({ children }) {
   const value = {
     user, access, setAccess, ready, refresh,
     signIn: async (b) => finish(await auth.signIn(b)),
-    signUp: async (b) => finish(await auth.signUp(b)),
+    // Returns the user if the account is ready, or { needsVerification } when an email link must be opened first.
+    signUp: async (b) => { const r = await auth.signUp(b); return r.token ? finish(r) : r; },
+    acceptSession: finish,
     signUpAdmin: async (b) => finish(await auth.signUpAdmin(b)),
     signOut: () => { tokenStore.clear(); setUser(null); refresh(); },
   };
