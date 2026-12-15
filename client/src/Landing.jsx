@@ -3,17 +3,12 @@ import { Link } from './router.jsx';
 import { useAuth } from './auth.jsx';
 import { GenealogyArt, FarmArt } from './art.jsx';
 import { AddWords, Discussion } from './Community.jsx';
-
-const WORDS = [
-  ['Iyange', 'sun'], ['Uagh', 'river'], ['Kon', 'tree'], ['Iyol', 'yam'], ['Dooshima', 'love'],
-  ['Ura', 'rain'], ['Tar', 'earth'], ['Mngeren', 'water'], ['Een', 'yes'], ['Ei', 'no'],
-];
+import { HeroSlides, QuickLinks, Discover, Gallery, MapSection, Phrasebook, PlanVisit } from './Tourism.jsx';
 
 const FEATURES = [
   ['Free dictionary', 'Look up Tiv and English words at no cost, any time.'],
   ['Ask in Tiv', 'Chat in Tiv or English. The AI helper replies in Tiv and says when it is not sure.'],
-  ['Built by the community', 'Anyone can add words and meanings, and join the discussion. No sign-in is needed to add a word.'],
-  ['Checked by speakers', 'Tiv speakers review the words and answers, and every correction makes it better.'],
+  ['Built and checked by the community', 'Anyone can add words and join the discussion, and Tiv speakers check them. No sign-in is needed to add a word.'],
 ];
 
 const SOURCES = [
@@ -38,22 +33,20 @@ export default function Landing() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow">Tiv language, made easy</p>
-            <h1>Learn, speak and keep the Tiv language alive</h1>
+            <p className="eyebrow">Tiv land, language and culture</p>
+            <h1>Discover the Tiv people and speak their language</h1>
             <p className="lead">
-              Tiv Assistant - Wasem is a free Tiv dictionary and an AI helper that answers in Tiv. Its words come from
-              Tiv speakers and cultural groups, and Tiv speakers check them.
+              Explore Tiv culture, learn the language with a free dictionary and an AI helper that answers in Tiv, and
+              join a community that is keeping it alive.
             </p>
             <div className="actions">
               <Link to="/chat" className="btn primary big">Open the dictionary and chat</Link>
-              {!user && <Link to="/signup" className="btn big">Create a free account</Link>}
+              {!user && <Link to="/signup" className="btn light big">Create a free account</Link>}
             </div>
           </div>
-          <figure className="hero-figure">
-            <img className="hero-art" src="/hero.jpg" width="1000" height="713" fetchpriority="high"
-              alt="Painting of four Tiv women dancing in black-and-white striped cloth in front of thatched huts" />
-          </figure>
+          <HeroSlides />
         </div>
+        <QuickLinks />
       </section>
 
       <Discussion />
@@ -65,13 +58,11 @@ export default function Landing() {
         <article className="card"><h3>AI answers for ₦{price} a month</h3><p>Try a few free AI answers, then a small monthly pass gives you unlimited use. The dictionary is always free.</p></article>
       </section>
 
-      <section className="wrap" aria-label="A few Tiv words">
-        <h2>A few words to start</h2>
-        <p className="muted">From our community word lists, which Tiv speakers are still checking.</p>
-        <ul className="words">
-          {WORDS.map(([tiv, en]) => <li key={tiv}><strong>{tiv}</strong><span>{en}</span></li>)}
-        </ul>
-      </section>
+      <Discover />
+      <Gallery />
+      <MapSection />
+      <Phrasebook />
+      <PlanVisit />
 
       <AddWords />
 

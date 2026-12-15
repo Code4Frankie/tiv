@@ -29,7 +29,7 @@ export function FarmArt() {
   for (let r = 0; r < 4; r++) for (let i = 0; i < 14; i++) {
     const x = 20 + i * 45 + (r % 2) * 22;
     const y = 190 + r * 18;
-    mounds.push(<path key={`${r}-${i}`} d={`M${x - 14} ${y} q14 -16 28 0 z`} fill={r % 2 ? '#5b3b22' : '#6e4728'} />);
+    mounds.push(<path key={`${r}-${i}`} d={`M${x - 14} ${y} q14 -16 28 0 z`} fill={r % 2 ? '#4a2c17' : '#5d391d'} />);
   }
   const leaf = (x, y, rot, fill = 'var(--leaf)') => (
     <ellipse cx={x} cy={y} rx="22" ry="11" transform={`rotate(${rot} ${x} ${y})`} fill={fill} />
@@ -37,11 +37,11 @@ export function FarmArt() {
   return (
     <svg viewBox="0 0 640 270" role="img" aria-labelledby="farm-t" className="art">
       <title id="farm-t">Farmland in the Benue valley with a tree, yam ridges and the sun</title>
-      <rect width="640" height="270" fill="#eaf3dd" />
-      <circle cx="540" cy="58" r="30" fill="#f3c64a" />
-      <path d="M0 150 q120 -70 260 -10 t240 -10 t140 10 V270 H0z" fill="#b9d49a" />
-      <path d="M0 175 q160 -55 330 -5 t310 0 V270 H0z" fill="#8db36a" />
-      <rect x="0" y="182" width="640" height="88" fill="#7aa356" />
+      <rect width="640" height="270" fill="#dce8f5" />
+      <circle cx="540" cy="58" r="30" fill="#e3a94d" />
+      <path d="M0 150 q120 -70 260 -10 t240 -10 t140 10 V270 H0z" fill="#e2c9a3" />
+      <path d="M0 175 q160 -55 330 -5 t310 0 V270 H0z" fill="#c49a6c" />
+      <rect x="0" y="182" width="640" height="88" fill="#a9743f" />
       {mounds}
       <rect x="118" y="95" width="10" height="82" fill="var(--ink)" />
       <path d="M123 118 q-26 -18 -34 -40 M123 112 q22 -16 32 -38" stroke="var(--ink)" strokeWidth="5" fill="none" strokeLinecap="round" />

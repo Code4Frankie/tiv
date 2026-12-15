@@ -96,3 +96,9 @@ Render's free plan blocks the usual email ports (SMTP 25, 465, 587), so this app
 4. If no key is set, the server prints a warning, new accounts are NOT email-verified, and reset emails cannot be sent. The admin Status tab shows the email state.
 5. **While developing,** put `EMAIL_DEBUG_LOG=1` in `server/.env`. The email, with its link, is printed in the terminal instead of being sent. Do not set it on Render.
 Also check the spam folder when testing, and check each provider's current free daily limit.
+
+## Look and pictures
+- Colours are set at the top of `client/src/styles.css` (deep blue `--navy`, browns `--green`, `--leaf`, `--tint`, `--paper`).
+- The pictures are in `client/public/img/`. Their captions, descriptions and credits are listed in one place, `PHOTOS` in `client/src/Tourism.jsx`. Captions were taken from the file names and the text on the pictures, so check them.
+- Only use pictures you own or have permission for. Stock-photo thumbnails with a watermark (for example Shutterstock) are not allowed. To credit a photographer, add `credit: '...'` to its entry in `PHOTOS`; credits show in the gallery viewer.
+- The map is an OpenStreetMap embed centred on Makurdi. The phrasebook, travel tips and "Discover" cards are in `Tourism.jsx` and are easy to edit.
