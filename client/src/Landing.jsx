@@ -27,14 +27,14 @@ export default function Landing() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow">Learn and Speak Tiv with Wasem (Tiv Assistant)</p>
+            <p className="eyebrow">Learn and Speak Tiv with WASEM (Tiv Assistant)</p>
             <h1>Discover the Tiv people and speak their language</h1>
             <p className="lead">
-              Explore Tiv culture, learn the language with Wasem, your free dictionary and AI learning assistant, and
+              Explore Tiv culture, learn the language with WASEM, your free dictionary and AI learning assistant, and
               join a community that is keeping it alive.
             </p>
             <div className="actions">
-              <Link to="/chat" className="btn primary big">Chat with Wasem</Link>
+              <Link to="/chat" className="btn primary big">Chat with WASEM</Link>
               {!user && <Link to="/signup" className="btn light big">Create a free account</Link>}
             </div>
           </div>
@@ -48,34 +48,36 @@ export default function Landing() {
       <section id="wasem" className="wrap" aria-labelledby="wasem-h">
         <div className="wasem-grid">
           <div>
-            <p className="eyebrow">Meet Wasem</p>
+            <p className="eyebrow">Meet WASEM</p>
             <h2 id="wasem-h">Your Tiv learning assistant</h2>
             <p className="lead">
-              Wasem is the learning agent of the Tiv People package: a friendly guide that helps you look up words,
+              WASEM is the learning agent of the Tiv People package: a friendly guide that helps you look up words,
               practise phrases and ask questions in Tiv or English. It grows with every word the community adds.
             </p>
             <p>
               Tiv People brings together a free dictionary, the community discussion, a culture and travel guide, and the
-              history of the Tiv people. Wasem ties them together, so whatever you are curious about, you can ask.
+              history of the Tiv people. WASEM ties them together, so whatever you are curious about, you can ask.
             </p>
             <div className="actions">
-              <Link to="/chat" className="btn primary big">Chat with Wasem</Link>
+              <Link to="/chat" className="btn primary big">Chat with WASEM</Link>
               <a href="#contribute" className="btn big">Add a word</a>
             </div>
             <p className="muted small-text">
-              The dictionary is always free. Try a few free AI answers, then a ₦{price} monthly pass gives you unlimited
-              use. Wasem is an AI and can make mistakes in Tiv, so Tiv speakers check what it learns.
+              {access?.subscriptionsEnabled
+                ? `The dictionary is always free. Try a few free AI answers, then a \u20A6${price} monthly pass gives you unlimited use. `
+                : 'Visitors can try a few questions a day. Create a free account to use much more of the dictionary and WASEM, every day. '}
+              WASEM is an AI and can make mistakes in Tiv, so Tiv speakers check what it learns.
             </p>
           </div>
           <div className="caps">
             <article className="card"><h3>Look up</h3><p>Search the free dictionary for any Tiv or English word.</p></article>
-            <article className="card"><h3>Ask</h3><p>Chat in Tiv or English. Wasem answers in Tiv, adds an English line, and says when it is unsure.</p></article>
+            <article className="card"><h3>Ask</h3><p>Chat in Tiv or English. WASEM answers in Tiv, adds an English line, and says when it is unsure.</p></article>
             <article className="card"><h3>Practise</h3><p>Use the phrasebook and the word of the day to build the habit, a few words at a time.</p></article>
-            <article className="card"><h3>Teach</h3><p>Add words, agree with others and correct mistakes. Your help makes Wasem better for everyone.</p></article>
+            <article className="card"><h3>Teach</h3><p>Add words, agree with others and correct mistakes. Your help makes WASEM better for everyone.</p></article>
             <aside className="card example" aria-label="Example question">
               <p className="muted small-text">A typical question</p>
               <p className="q">How do I say welcome?</p>
-              <p className="a"><strong>Wasem:</strong> From the dictionary: <strong>M sugh u za van</strong> = Welcome (still being checked by Tiv speakers).</p>
+              <p className="a"><strong>WASEM:</strong> From the dictionary: <strong>M sugh u za van</strong> = Welcome (still being checked by Tiv speakers).</p>
             </aside>
           </div>
         </div>

@@ -3,7 +3,7 @@ import { chat, sendFeedback, startPayment, verifyPayment } from './api.js';
 import { Link } from './router.jsx';
 import { useAuth } from './auth.jsx';
 
-const GREETING = 'I am Wasem, your Tiv learning assistant. Ask me anything in Tiv or English. I am still learning, so please tell me when a word is wrong.';
+const GREETING = 'I am WASEM, your Tiv learning assistant. Ask me anything in Tiv or English. I am still learning, so please tell me when a word is wrong.';
 const naira = (n) => `\u20A6${Number(n).toLocaleString('en-NG')}`;
 const dateOf = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -23,12 +23,26 @@ function Feedback({ question, answer }) {
   );
 }
 
+function SignupPrompt() {
+  return (
+    <div className="pay">
+      <strong>Create a free account to keep going</strong>
+      <span>Members get far more of the dictionary and WASEM every day. It is free and takes a minute.</span>
+      <div className="row">
+        <Link to="/signup" className="btn primary">Create free account</Link>
+        <Link to="/signin" className="btn">Sign in</Link>
+      </div>
+    </div>
+  );
+}
+
+// Subscriptions are switched off for now (SUBSCRIPTIONS_ENABLED on the server). This stays ready for later.
 function Subscribe({ reason, access }) {
   const { user } = useAuth();
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const why = reason === 'out_of_scope'
-    ? 'This question needs Wasem\u2019s AI helper, which is for subscribers.'
+    ? 'This question needs WASEM\u2019s AI, which is for subscribers.'
     : 'You have used your free AI answers.';
   const go = async () => {
     setBusy(true); setErr('');
@@ -92,19 +106,22 @@ export default function Chat() {
     try {
       const r = await chat(q, history);
       if (r.access) setAccess(r.access);
-      setMsgs((m) => [...m, { role: 'assistant', content: r.reply, question: q, mode: r.mode, paywall: r.paywall, notice: r.notice }]);
+      setMsgs((m) => [...m, { role: 'assistant', content: r.reply, question: q, mode: r.mode, prompt: r.prompt, notice: r.notice }]);
     } catch (err) {
       setMsgs((m) => [...m, { role: 'assistant', content: err.message, error: true }]);
     } finally { setBusy(false); }
   };
 
-  const statusLine = !access ? '' : access.subscribed
-    ? `Subscriber until ${dateOf(access.expiresAt)}`
-    : `Free AI answers left: ${access.freeLeft} of ${access.freeLimit}. Dictionary answers are always free.`;
+  const left = (n, total) => `${n} of ${total}`;
+  const statusLine = !access ? null
+    : access.tier === 'subscriber' ? `Subscriber until ${dateOf(access.expiresAt)}`
+    : access.tier === 'admin' ? 'Admin: no daily limits'
+    : access.tier === 'member' ? `Member: ${left(access.messagesLeft, access.messagesLimit)} messages and ${left(access.aiLeft, access.aiLimit)} WASEM answers left today.`
+    : <>Visitor: {left(access.messagesLeft, access.messagesLimit)} messages left today. <Link to="/signup">Create a free account</Link> for much more.</>;
 
   return (
     <section className="chat wrap narrow">
-      <h1 className="page-title">Chat with Wasem</h1>
+      <h1 className="page-title">Chat with WASEM</h1>
       {statusLine && <div className="status">{statusLine}</div>}
       {banner && <div className="status ok">{banner}</div>}
       <div className="log" aria-live="polite">
@@ -113,9 +130,11 @@ export default function Chat() {
             {m.mode === 'dictionary' && <span className="badge">Dictionary</span>}
             {m.mode === 'example' && <span className="badge">Approved answer</span>}
             {m.content}
-            {m.notice === 'ai_down' && <div className="hint">The AI helper is resting right now, so this answer comes from the dictionary.</div>}
-            {m.notice === 'busy' && <div className="hint">The free AI is busy today, so this answer comes from the dictionary. Try again tomorrow, or subscribe.</div>}
-            {m.paywall && access && !access.subscribed && <Subscribe reason={m.paywall} access={access} />}
+            {m.notice === 'ai_down' && <div className="hint">WASEM is resting right now, so this answer comes from the dictionary.</div>}
+            {m.notice === 'busy' && <div className="hint">WASEM is busy today, so this answer comes from the dictionary. Please try again tomorrow.</div>}
+            {m.notice === 'ai_limit' && <div className="hint">You have used today\u2019s WASEM answers, so this one comes from the dictionary. They start again tomorrow.</div>}
+            {m.prompt === 'signup' && !user && <SignupPrompt />}
+            {m.prompt === 'subscribe' && access?.subscriptionsEnabled && !access.subscribed && <Subscribe reason={m.prompt} access={access} />}
             {m.question && m.mode === 'ai' && <Feedback question={m.question} answer={m.content} />}
           </div>
         ))}

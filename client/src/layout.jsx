@@ -13,13 +13,13 @@ export function Header() {
       <div className="bar">
         <Link to="/" className="brand">
           <span className="chip"><img src="/logo-icon.png" alt="" width="40" height="40" /></span>
-          <span className="brand-text"><strong>Tiv People</strong><small>Learn and Speak Tiv with Wasem (Tiv Assistant)</small></span>
+          <span className="brand-text"><strong>Tiv People</strong><small>Learn and Speak Tiv with WASEM (Tiv Assistant)</small></span>
         </Link>
         <nav aria-label="Main">
           <a href="/#community">Community</a>
           <a href="/#contribute">Add words</a>
           <a href="/#history">History</a>
-          <Link to="/chat">Ask Wasem</Link>
+          <Link to="/chat">Ask WASEM</Link>
           <a href="/#partner">Partner</a>
           {user ? (
             <>
@@ -50,7 +50,7 @@ export function Footer() {
             <span className="chip"><img src="/logo-icon.png" alt="" width="40" height="40" /></span>
             <strong>Tiv People</strong>
           </div>
-          <p>Learn and Speak Tiv with Wasem (Tiv Assistant), our learning assistant. Words are collected from Tiv speakers and cultural groups and checked by speakers.</p>
+          <p>Learn and Speak Tiv with WASEM (Tiv Assistant), our learning assistant. Words are collected from Tiv speakers and cultural groups and checked by speakers.</p>
         </div>
         <div>
           <h3>Developed by</h3>

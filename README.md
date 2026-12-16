@@ -1,6 +1,6 @@
 # Tiv People (Node + MongoDB + React)
 
-Tiv People is the website. **Wasem** is its learning assistant (the AI agent). Tagline: Learn and Speak Tiv with Wasem (Tiv Assistant).
+Tiv People is the website. **WASEM** is its learning assistant (the AI agent). Tagline: Learn and Speak Tiv with WASEM (Tiv Assistant).
 
 One git repo, one VS Code workspace.
 
@@ -41,22 +41,33 @@ Create a GitHub repo, push, and commit the generated `package-lock.json` files.
 2. Add the environment variable `VITE_API_URL` = your Render URL (no trailing slash).
 3. Deploy, then put the Vercel URL into `CLIENT_ORIGIN` on Render and redeploy the API.
 
-## Dictionary mode, free AI answers and subscriptions
-- **Dictionary answers are always free** and cost nothing to run.
-- **Questions a native speaker already answered** (Approved examples) are answered for everyone, with no AI.
-- **Free AI answers:** each device gets `FREE_AI_USES` (default 5) AI answers, only for questions that match the dictionary.
-- **Subscribe prompt** appears when the free answers are used up, and for any question outside the dictionary.
-- **A pass** (`PASS_PRICE_NGN`, default 400 naira, for `PASS_DAYS`, default 30) gives unlimited AI answers. Buying again adds days.
-- **If the AI fails** (for example, the Anthropic account has no credit), every user gets dictionary results and nothing is charged against their free answers. The admin Status tab shows this.
-- **Spend guard:** `FREE_DAILY_AI_LIMIT` caps free AI answers across all users each day.
+## Visitors, members and (later) subscriptions
+Subscriptions are **switched off for now**. All the code is kept, behind one setting: `SUBSCRIPTIONS_ENABLED` (0 = off, 1 = on) on the server. No payment screens, prices or Subscribe buttons are shown while it is 0.
+
+| Who | What they get each day (defaults) |
+|---|---|
+| **Visitor** (no account) | 8 messages, 2 WASEM answers (only for questions the dictionary knows), 3 dictionary matches per question. Then they are asked to create a free account. |
+| **Member** (free, email-confirmed account) | 60 messages, 15 WASEM answers (any question), 8 dictionary matches per question. |
+| **Admin** | No limits. |
+| **Subscriber** (only when subscriptions are on) | No limits. |
+
+- Change the numbers with `VISITOR_DAILY_MESSAGES`, `VISITOR_DAILY_AI`, `VISITOR_DICT_RESULTS`, `MEMBER_DAILY_MESSAGES`, `MEMBER_DAILY_AI`, `MEMBER_DICT_RESULTS`.
+- Answers already approved by a native speaker are free for everyone and do not count.
+- **If WASEM's AI fails** (for example, the Anthropic account has no credit), everyone gets dictionary results. The admin Status tab shows this.
+- **Spend guard:** `FREE_DAILY_AI_LIMIT` caps WASEM answers for all visitors and members together each day.
+- Visitors are counted by a random id in their browser, so someone who clears their browser data gets a fresh allowance. Accounts are the real fix, which is why members get more.
+
+### Turning subscriptions on later
+1. Set up Paystack (below) and put `PAYSTACK_SECRET_KEY` on Render.
+2. Set `SUBSCRIPTIONS_ENABLED=1` and, if you want, `PASS_PRICE_NGN` (default 400) and `PASS_DAYS` (default 30).
+3. Members who reach a limit will then be offered a pass, and subscribers get unlimited WASEM answers. Nothing else changes; no redeploy of the website is needed.
 
 ### Set up payments (Paystack)
 1. Create a Paystack account and copy your **test** secret key (`sk_test_...`).
-2. On Render add `PAYSTACK_SECRET_KEY`. Optionally change `PASS_PRICE_NGN` and `PASS_DAYS`.
+2. On Render add `PAYSTACK_SECRET_KEY`.
 3. In Paystack, Settings, API Keys & Webhooks, set the webhook URL to `https://YOUR-API.onrender.com/api/pay/webhook`.
-4. Test with Paystack's test cards on the live site. Check the admin Status tab shows one paid payment and one active subscriber.
-5. When you are ready for real money, finish Paystack's business verification and replace the key with the live one (`sk_live_...`).
-Subscribers can use their pass on another device with their email and the payment reference from the Paystack receipt.
+4. Test with Paystack's test cards. The admin Status tab should show one paid payment and one active subscriber.
+5. For real money, finish Paystack's business verification and use the live key (`sk_live_...`).
 
 ## How answers are made
 Each message: the server finds matching entries in the `entries` collection (exact Tiv word, word inside a phrase,
