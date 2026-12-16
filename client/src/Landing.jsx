@@ -5,12 +5,6 @@ import { GenealogyArt, FarmArt } from './art.jsx';
 import { AddWords, Discussion } from './Community.jsx';
 import { HeroSlides, QuickLinks, Discover, Gallery, MapSection, Phrasebook, PlanVisit } from './Tourism.jsx';
 
-const FEATURES = [
-  ['Free dictionary', 'Look up Tiv and English words at no cost, any time.'],
-  ['Ask in Tiv', 'Chat in Tiv or English. The AI helper replies in Tiv and says when it is not sure.'],
-  ['Built and checked by the community', 'Anyone can add words and join the discussion, and Tiv speakers check them. No sign-in is needed to add a word.'],
-];
-
 const SOURCES = [
   ['Tiv people (Wikipedia)', 'https://en.wikipedia.org/wiki/Tiv_people'],
   ['Tiv language and alphabet (Omniglot)', 'https://www.omniglot.com/writing/tiv.htm'],
@@ -33,14 +27,14 @@ export default function Landing() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow">Tiv land, language and culture</p>
+            <p className="eyebrow">Learn and Speak Tiv with Wasem (Tiv Assistant)</p>
             <h1>Discover the Tiv people and speak their language</h1>
             <p className="lead">
-              Explore Tiv culture, learn the language with a free dictionary and an AI helper that answers in Tiv, and
+              Explore Tiv culture, learn the language with Wasem, your free dictionary and AI learning assistant, and
               join a community that is keeping it alive.
             </p>
             <div className="actions">
-              <Link to="/chat" className="btn primary big">Open the dictionary and chat</Link>
+              <Link to="/chat" className="btn primary big">Chat with Wasem</Link>
               {!user && <Link to="/signup" className="btn light big">Create a free account</Link>}
             </div>
           </div>
@@ -51,11 +45,40 @@ export default function Landing() {
 
       <Discussion />
 
-      <section className="wrap features" aria-label="What you can do">
-        {FEATURES.map(([t, d]) => (
-          <article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>
-        ))}
-        <article className="card"><h3>AI answers for ₦{price} a month</h3><p>Try a few free AI answers, then a small monthly pass gives you unlimited use. The dictionary is always free.</p></article>
+      <section id="wasem" className="wrap" aria-labelledby="wasem-h">
+        <div className="wasem-grid">
+          <div>
+            <p className="eyebrow">Meet Wasem</p>
+            <h2 id="wasem-h">Your Tiv learning assistant</h2>
+            <p className="lead">
+              Wasem is the learning agent of the Tiv People package: a friendly guide that helps you look up words,
+              practise phrases and ask questions in Tiv or English. It grows with every word the community adds.
+            </p>
+            <p>
+              Tiv People brings together a free dictionary, the community discussion, a culture and travel guide, and the
+              history of the Tiv people. Wasem ties them together, so whatever you are curious about, you can ask.
+            </p>
+            <div className="actions">
+              <Link to="/chat" className="btn primary big">Chat with Wasem</Link>
+              <a href="#contribute" className="btn big">Add a word</a>
+            </div>
+            <p className="muted small-text">
+              The dictionary is always free. Try a few free AI answers, then a ₦{price} monthly pass gives you unlimited
+              use. Wasem is an AI and can make mistakes in Tiv, so Tiv speakers check what it learns.
+            </p>
+          </div>
+          <div className="caps">
+            <article className="card"><h3>Look up</h3><p>Search the free dictionary for any Tiv or English word.</p></article>
+            <article className="card"><h3>Ask</h3><p>Chat in Tiv or English. Wasem answers in Tiv, adds an English line, and says when it is unsure.</p></article>
+            <article className="card"><h3>Practise</h3><p>Use the phrasebook and the word of the day to build the habit, a few words at a time.</p></article>
+            <article className="card"><h3>Teach</h3><p>Add words, agree with others and correct mistakes. Your help makes Wasem better for everyone.</p></article>
+            <aside className="card example" aria-label="Example question">
+              <p className="muted small-text">A typical question</p>
+              <p className="q">How do I say welcome?</p>
+              <p className="a"><strong>Wasem:</strong> From the dictionary: <strong>M sugh u za van</strong> = Welcome (still being checked by Tiv speakers).</p>
+            </aside>
+          </div>
+        </div>
       </section>
 
       <Discover />
@@ -173,7 +196,7 @@ export default function Landing() {
       <section id="partner" className="wrap partner">
         <h2>Help keep Tiv alive online</h2>
         <p className="lead">
-          Tiv Assistant - Wasem is developed by <a href="https://www.frankiecode.org.ng" target="_blank" rel="noopener noreferrer">FrankieCode Solutions Limited</a>,
+          Tiv People is developed by <a href="https://www.frankiecode.org.ng" target="_blank" rel="noopener noreferrer">FrankieCode Solutions Limited</a>,
           a Nigerian IT company that builds software and websites, repairs and supports IT systems, responds to
           cyber security incidents, trains people in digital skills, and designs brands.
         </p>
@@ -183,8 +206,8 @@ export default function Landing() {
           <article className="card"><h3>Investors</h3><p>Back the work of growing a trusted Tiv language platform: a bigger dictionary, audio and lessons.</p></article>
         </div>
         <div className="actions">
-          <a className="btn primary big" href={`mailto:info@frankiecode.org.ng?subject=${encodeURIComponent('Tiv Assistant - Wasem: partnership')}`}>Email us</a>
-          <a className="btn big" href={`https://wa.me/2347067584686?text=${encodeURIComponent('Hello, I am interested in Tiv Assistant - Wasem.')}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a className="btn primary big" href={`mailto:info@frankiecode.org.ng?subject=${encodeURIComponent('Tiv People: partnership')}`}>Email us</a>
+          <a className="btn big" href={`https://wa.me/2347067584686?text=${encodeURIComponent('Hello, I am interested in Tiv People.')}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a className="btn big" href="tel:+2348028638349">Call 0802 863 8349</a>
         </div>
       </section>

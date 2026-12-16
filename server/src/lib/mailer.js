@@ -13,8 +13,8 @@ export const mailReady = () => mailMode() !== 'off';
 
 export function parseFrom(value) {
   const m = /^(.*)<([^>]+)>\s*$/.exec(value || '');
-  if (m) return { name: m[1].trim().replace(/^"|"$/g, '') || 'Tiv Assistant - Wasem', email: m[2].trim() };
-  return { name: 'Tiv Assistant - Wasem', email: String(value || '').trim() };
+  if (m) return { name: m[1].trim().replace(/^"|"$/g, '') || 'Tiv People', email: m[2].trim() };
+  return { name: 'Tiv People', email: String(value || '').trim() };
 }
 
 export async function sendMail({ to, subject, text, html }) {
@@ -24,7 +24,7 @@ export async function sendMail({ to, subject, text, html }) {
     console.log(`\n[email to ${to}] ${subject}\n${text}\n`);
     return { sent: true, mode };
   }
-  const from = parseFrom(process.env.EMAIL_FROM || 'Tiv Assistant - Wasem <no-reply@frankiecode.org.ng>');
+  const from = parseFrom(process.env.EMAIL_FROM || 'Tiv People <no-reply@frankiecode.org.ng>');
   const replyTo = process.env.EMAIL_REPLY_TO || 'info@frankiecode.org.ng';
   let res;
   if (mode === 'resend') {

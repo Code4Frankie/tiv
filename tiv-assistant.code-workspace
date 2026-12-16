@@ -1,5 +1,5 @@
 {
-  "folders": [{ "name": "Tiv Assistant - Wasem", "path": "." }],
+  "folders": [{ "name": "Tiv People", "path": "." }],
   "settings": {
     "files.exclude": { "**/node_modules": true },
     "search.exclude": { "**/node_modules": true, "**/dist": true },

@@ -1,16 +1,20 @@
+/* Verdana everywhere. Devices without Verdana (many Android phones) use a bundled look-alike, DejaVu Sans. */
+@font-face{font-family:"Tiv DejaVu";src:url("/fonts/dejavu-sans-400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Tiv DejaVu";src:url("/fonts/dejavu-sans-700.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 :root{
   --ink:#2a1a10; --navy:#0b1f3a; --navy2:#123a6b; --gold:#e3b873;
   --green:#8a5a2b; --green-dark:#6b4423; --leaf:#a8743f; --paper:#f6efe3; --card:#fff;
   --line:#e0d2bb; --muted:#6a5a4b; --tint:#efe3d0; --err:#9b1c1c;
-  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:Verdana,"Tiv DejaVu",Geneva,"DejaVu Sans",sans-serif; --sans:Verdana,"Tiv DejaVu",Geneva,"DejaVu Sans",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+button,input,textarea,select{font-family:inherit}
 a{color:var(--green-dark)}
 img{max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .5em}
-h1{font-size:clamp(2rem,5vw,3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.1rem)} h3{font-size:1.2rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(1.7rem,4.4vw,2.5rem)} h2{font-size:clamp(1.4rem,3.2vw,1.85rem)} h3{font-size:1.05rem}
 p{margin:0 0 1em}
 :focus-visible{outline:3px solid #7aa356;outline-offset:2px}
 .app{display:flex;flex-direction:column;min-height:100vh}
@@ -61,7 +65,7 @@ nav .btn.primary{color:#fff;background:var(--green);border-color:var(--green)}
 .btn.light:hover{background:rgba(255,255,255,.14)}
 .eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px}
 .hero .eyebrow{color:var(--gold)}
-.lead{font-size:1.15rem;color:#4a3828}
+.lead{font-size:1.05rem;color:#4a3828}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(42,26,16,.05)}
@@ -241,3 +245,17 @@ label.file{cursor:pointer}
   .wrap{padding:34px 16px}
 }
 @media (prefers-reduced-motion:reduce){.slides img,.place,.gallery img{transition:none}}
+
+/* ===== Meet Wasem ===== */
+.wasem-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start}
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.caps .card h3{color:var(--navy)}
+.caps .card{border-top:4px solid var(--leaf)}
+.caps .example{grid-column:1/-1;background:var(--navy);color:#eef3fb;border-color:var(--navy);border-top-color:var(--gold)}
+.example .q{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;margin:6px 0;display:inline-block}
+.example .a{margin:6px 0 0}
+.example .muted{color:#b9c6da}
+@media (max-width:860px){.wasem-grid{grid-template-columns:1fr}.caps{grid-template-columns:1fr}}
+.caps .example p{color:#eef3fb}
+.caps .example p.muted{color:#b9c6da}
+.wasem-grid .actions{margin-bottom:16px}

@@ -13,13 +13,13 @@ export function Header() {
       <div className="bar">
         <Link to="/" className="brand">
           <span className="chip"><img src="/logo-icon.png" alt="" width="40" height="40" /></span>
-          <span className="brand-text"><strong>Tiv Assistant - Wasem</strong><small>Learn and speak Tiv</small></span>
+          <span className="brand-text"><strong>Tiv People</strong><small>Learn and Speak Tiv with Wasem (Tiv Assistant)</small></span>
         </Link>
         <nav aria-label="Main">
           <a href="/#community">Community</a>
           <a href="/#contribute">Add words</a>
           <a href="/#history">History</a>
-          <Link to="/chat">Chat</Link>
+          <Link to="/chat">Ask Wasem</Link>
           <a href="/#partner">Partner</a>
           {user ? (
             <>
@@ -48,9 +48,9 @@ export function Footer() {
         <div>
           <div className="foot-brand">
             <span className="chip"><img src="/logo-icon.png" alt="" width="40" height="40" /></span>
-            <strong>Tiv Assistant - Wasem</strong>
+            <strong>Tiv People</strong>
           </div>
-          <p>A free Tiv dictionary and an AI helper that answers in Tiv. Words are collected from Tiv speakers and cultural groups and checked by speakers.</p>
+          <p>Learn and Speak Tiv with Wasem (Tiv Assistant), our learning assistant. Words are collected from Tiv speakers and cultural groups and checked by speakers.</p>
         </div>
         <div>
           <h3>Developed by</h3>
@@ -63,8 +63,8 @@ export function Footer() {
           <h3>Partner or invest</h3>
           <p>Want to support Tiv language preservation as a partner, sponsor or investor?</p>
           <p>
-            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Tiv Assistant - Wasem: partnership')}`}>{EMAIL}</a><br />
-            <a href={`${WHATSAPP}?text=${encodeURIComponent('Hello, I am interested in Tiv Assistant - Wasem.')}`} target="_blank" rel="noopener noreferrer">WhatsApp 0706 758 4686</a><br />
+            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Tiv People: partnership')}`}>{EMAIL}</a><br />
+            <a href={`${WHATSAPP}?text=${encodeURIComponent('Hello, I am interested in Tiv People.')}`} target="_blank" rel="noopener noreferrer">WhatsApp 0706 758 4686</a><br />
             <a href="tel:+2348028638349">Call {PHONE}</a>
           </p>
         </div>

@@ -23,7 +23,7 @@ export function WordOfDay() {
       <p className="wod-word">{w.tiv}</p>
       <p className="wod-mean">{w.english}</p>
       <p className="muted">A new word every day. {w.verified ? 'Checked by Tiv speakers.' : 'Still being checked by Tiv speakers.'}</p>
-      <Link to="/chat" className="btn small">Ask the assistant about it</Link>
+      <Link to="/chat" className="btn small">Ask Wasem about it</Link>
     </div>
   );
 }

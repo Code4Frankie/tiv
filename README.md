@@ -1,4 +1,6 @@
-# Tiv Assistant - Wasem (Node + MongoDB + React)
+# Tiv People (Node + MongoDB + React)
+
+Tiv People is the website. **Wasem** is its learning assistant (the AI agent). Tagline: Learn and Speak Tiv with Wasem (Tiv Assistant).
 
 One git repo, one VS Code workspace.
 
@@ -90,7 +92,7 @@ The history text is in `client/src/Landing.jsx` and was written for this site fr
 
 ## Email setup (needed for confirmation and password reset)
 Render's free plan blocks the usual email ports (SMTP 25, 465, 587), so this app sends email through a provider's web API.
-1. **Brevo (easiest start).** Create an account, go to SMTP & API, then API Keys, and make a key. Under Senders, add and verify the address you will send from (for example `info@frankiecode.org.ng`). Set on Render: `BREVO_API_KEY` and `EMAIL_FROM` as `Tiv Assistant - Wasem <info@frankiecode.org.ng>`.
+1. **Brevo (easiest start).** Create an account, go to SMTP & API, then API Keys, and make a key. Under Senders, add and verify the address you will send from (for example `info@frankiecode.org.ng`). Set on Render: `BREVO_API_KEY` and `EMAIL_FROM` as `Tiv People <info@frankiecode.org.ng>`.
 2. **Resend (when your domain DNS is ready).** Verify `frankiecode.org.ng` in Resend, make an API key, and set `RESEND_API_KEY` and `EMAIL_FROM`.
 3. The sender in `EMAIL_FROM` must be one your provider has verified, or emails are rejected. Use only one provider's key.
 4. If no key is set, the server prints a warning, new accounts are NOT email-verified, and reset emails cannot be sent. The admin Status tab shows the email state.

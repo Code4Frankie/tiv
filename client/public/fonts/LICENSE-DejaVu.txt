@@ -1,0 +1,3 @@
+The files dejavu-sans-400.woff and dejavu-sans-700.woff are subsets of the DejaVu Sans fonts (https://dejavu-fonts.github.io).
+They are used as a stand-in for Verdana on devices that do not have Verdana installed.
+Their licence is published at https://dejavu-fonts.github.io/License.html. Keep this notice with the font files.

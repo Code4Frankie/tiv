@@ -3,7 +3,7 @@ import { chat, sendFeedback, startPayment, verifyPayment } from './api.js';
 import { Link } from './router.jsx';
 import { useAuth } from './auth.jsx';
 
-const GREETING = 'Ask me anything in Tiv or English. I am still learning, so please tell me when a word is wrong.';
+const GREETING = 'I am Wasem, your Tiv learning assistant. Ask me anything in Tiv or English. I am still learning, so please tell me when a word is wrong.';
 const naira = (n) => `\u20A6${Number(n).toLocaleString('en-NG')}`;
 const dateOf = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -28,7 +28,7 @@ function Subscribe({ reason, access }) {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const why = reason === 'out_of_scope'
-    ? 'This question needs the AI helper, which is for subscribers.'
+    ? 'This question needs Wasem\u2019s AI helper, which is for subscribers.'
     : 'You have used your free AI answers.';
   const go = async () => {
     setBusy(true); setErr('');
@@ -104,7 +104,7 @@ export default function Chat() {
 
   return (
     <section className="chat wrap narrow">
-      <h1 className="page-title">Dictionary and chat</h1>
+      <h1 className="page-title">Chat with Wasem</h1>
       {statusLine && <div className="status">{statusLine}</div>}
       {banner && <div className="status ok">{banner}</div>}
       <div className="log" aria-live="polite">
