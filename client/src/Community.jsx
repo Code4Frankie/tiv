@@ -23,7 +23,7 @@ export function WordOfDay() {
       <p className="wod-word">{w.tiv}</p>
       <p className="wod-mean">{w.english}</p>
       <p className="muted">A new word every day. {w.verified ? 'Checked by Tiv speakers.' : 'Still being checked by Tiv speakers.'}</p>
-      <Link to="/chat" className="btn small">Ask Wasem about it</Link>
+      <Link to="/chat" className="btn small">Ask WASEM about it</Link>
     </div>
   );
 }
@@ -66,7 +66,7 @@ export function AddWords() {
       <p className="lead">
         Know a Tiv word that is missing? Add it, with its meaning. It joins the dictionary when {pending.acceptAt} different
         people suggest or agree with the same meaning, and suggestions with the fewest matches are dropped. You do not need
-        to sign in or subscribe.
+        to sign in.
       </p>
       <div className="split top">
         <form className="card stack" onSubmit={submit}>

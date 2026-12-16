@@ -14,10 +14,10 @@ import { escapeRegex, norm } from '../lib/normalize.js';
 import { clearDictionaryCache } from '../lib/retrieve.js';
 import { aiHealth } from '../lib/status.js';
 import { mailMode } from '../lib/mailer.js';
-import { todayAiCalls, settings } from '../lib/access.js';
+import { todayAiCalls, settings, subscriptionsEnabled } from '../lib/access.js';
 import Subscription from '../models/Subscription.js';
 import Payment from '../models/Payment.js';
-import Visitor from '../models/Visitor.js';
+import ActorUsage from '../models/ActorUsage.js';
 
 const router = Router();
 router.use(express.json({ limit: '2mb' }));
@@ -29,12 +29,12 @@ router.get('/status', async (_req, res) => {
     todayAiCalls(),
     Subscription.countDocuments({ expiresAt: { $gt: new Date() } }),
     Payment.countDocuments({ status: 'paid' }),
-    Visitor.countDocuments(),
+    ActorUsage.distinct('key', { key: /^visitor:/ }).then((k) => k.length),
     User.countDocuments(),
     Contribution.countDocuments({ status: 'pending' }),
     Post.countDocuments({ kind: 'topic', status: 'visible' }),
   ]);
-  res.json({ ai: aiHealth, aiToday, activeSubscribers, paidPayments, visitors, users, pendingWords, topics, email: mailMode(), settings: settings(), paymentsReady: !!process.env.PAYSTACK_SECRET_KEY });
+  res.json({ ai: aiHealth, aiToday, activeSubscribers, paidPayments, visitors, users, pendingWords, topics, email: mailMode(), settings: settings(), subscriptionsEnabled: subscriptionsEnabled(), paymentsReady: !!process.env.PAYSTACK_SECRET_KEY });
 });
 
 router.get('/users', async (_req, res) => {

@@ -124,7 +124,7 @@ router.get('/me', async (req, res) => {
   const visitorId = visitorIdOf(req);
   res.json({
     user: req.user ? publicUser(req.user) : null,
-    access: visitorId ? await getAccess(visitorId, req.user?._id) : null,
+    access: visitorId || req.user ? await getAccess(visitorId, req.user) : null,
   });
 });
 

@@ -27,8 +27,6 @@ services:
         value: 400
       - key: PASS_DAYS
         value: 30
-      - key: FREE_AI_USES
-        value: 5
       - key: FREE_DAILY_AI_LIMIT
         value: 100
       - key: BREVO_API_KEY
@@ -41,3 +39,13 @@ services:
         value: info@frankiecode.org.ng
       - key: REQUIRE_VERIFIED_EMAIL
         value: 1
+      - key: SUBSCRIPTIONS_ENABLED
+        value: 0
+      - key: VISITOR_DAILY_MESSAGES
+        value: 8
+      - key: VISITOR_DAILY_AI
+        value: 2
+      - key: MEMBER_DAILY_MESSAGES
+        value: 60
+      - key: MEMBER_DAILY_AI
+        value: 15

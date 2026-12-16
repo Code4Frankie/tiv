@@ -3,7 +3,7 @@ import express from 'express';
 import crypto from 'node:crypto';
 import rateLimit from 'express-rate-limit';
 import Payment from '../models/Payment.js';
-import { getAccess, settings, visitorIdOf } from '../lib/access.js';
+import { getAccess, settings, visitorIdOf, subscriptionsEnabled } from '../lib/access.js';
 import { requireAuth } from '../lib/auth.js';
 import { initTransaction, validSignature } from '../lib/paystack.js';
 import { activatePayment } from '../lib/activate.js';
@@ -14,6 +14,7 @@ router.use(express.json({ limit: '50kb', verify: (req, _res, buf) => { req.rawBo
 
 const limit = (n) => rateLimit({ windowMs: 60 * 60 * 1000, limit: n, standardHeaders: true, legacyHeaders: false });
 const needPayments = (res) => {
+  if (!subscriptionsEnabled()) { res.status(503).json({ error: 'Subscriptions are not available yet.' }); return false; }
   if (process.env.PAYSTACK_SECRET_KEY) return true;
   res.status(503).json({ error: 'Payments are not set up yet.' });
   return false;
@@ -40,7 +41,7 @@ router.post('/verify', limit(60), async (req, res) => {
   if (!needPayments(res)) return;
   try {
     const out = await activatePayment(String(req.body?.reference ?? ''));
-    res.json({ status: out.status, access: await getAccess(visitorIdOf(req), req.user?._id) });
+    res.json({ status: out.status, access: await getAccess(visitorIdOf(req), req.user) });
   } catch (err) {
     console.error('pay verify:', err.message);
     res.status(400).json({ error: 'We could not confirm this payment yet. If you were charged, wait a minute and reload.' });
