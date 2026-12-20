@@ -3,6 +3,7 @@ import { Link } from './router.jsx';
 import { useAuth } from './auth.jsx';
 import { GenealogyArt, FarmArt } from './art.jsx';
 import { AddWords, Discussion } from './Community.jsx';
+import InstallApp from './InstallApp.jsx';
 import { HeroSlides, QuickLinks, Discover, Gallery, MapSection, Phrasebook, PlanVisit } from './Tourism.jsx';
 
 const SOURCES = [
@@ -82,6 +83,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <InstallApp />
 
       <Discover />
       <Gallery />

@@ -44,7 +44,7 @@ export function HeroSlides() {
 }
 
 export function QuickLinks() {
-  const items = [['Community', '#community'], ['Discover', '#discover'], ['Gallery', '#gallery'], ['Map', '#map'], ['Phrasebook', '#phrasebook'], ['Plan a visit', '#plan']];
+  const items = [['Community', '#community'], ['Get the app', '#app'], ['Discover', '#discover'], ['Gallery', '#gallery'], ['Map', '#map'], ['Phrasebook', '#phrasebook'], ['Plan a visit', '#plan']];
   return (
     <nav className="quick" aria-label="Jump to a section">
       {items.map(([t, h]) => <a key={h} href={h}>{t}</a>)}

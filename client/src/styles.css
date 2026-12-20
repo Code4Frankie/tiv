@@ -259,3 +259,36 @@ label.file{cursor:pointer}
 .caps .example p{color:#eef3fb}
 .caps .example p.muted{color:#b9c6da}
 .wasem-grid .actions{margin-bottom:16px}
+
+/* ===== Get the app ===== */
+.app-band{display:grid;grid-template-columns:1.3fr .8fr;gap:30px;align-items:center;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#eef3fb;border-radius:24px;padding:34px 34px;box-shadow:0 14px 34px rgba(11,31,58,.25)}
+.app-band h2{color:#fff}
+.app-band .eyebrow{color:var(--gold)}
+.app-band .lead{color:#d6e0ef}
+.ticks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
+.ticks li{padding-left:26px;position:relative}
+.ticks li::before{content:"\2713";position:absolute;left:0;color:var(--gold);font-weight:700}
+.app-band .btn.primary{background:var(--tint);border-color:var(--tint);color:var(--navy)}
+.app-band .btn.primary:hover{background:var(--gold);border-color:var(--gold)}
+.app-band .btn:not(.primary){background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.app-note{margin-top:12px;color:#fff}
+.how{margin-top:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.how-title{font-weight:700;margin:0 0 6px}
+.how details{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 14px;margin:0 0 8px;background:rgba(255,255,255,.06)}
+.how summary{cursor:pointer;font-weight:700}
+.how details p{margin:8px 0 2px;font-size:14px;color:#d6e0ef}
+.how .small-text{color:#b9c6da}
+.phone{justify-self:center;width:230px;border-radius:34px;background:#07162b;padding:12px;border:2px solid rgba(255,255,255,.25);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phone-screen{background:var(--paper);border-radius:24px;min-height:360px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.ph-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:#fff;border-radius:12px;padding:6px 8px}
+.ph-top img{border-radius:7px}
+.ph-msg{border-radius:14px;padding:8px 10px;font-size:12px;line-height:1.5;max-width:88%}
+.ph-msg.me{background:var(--tint);align-self:flex-end}
+.ph-msg.bot{background:#fff;border:1px solid var(--line)}
+.ph-bar{margin-top:auto;background:var(--green);color:#fff;border-radius:12px;padding:9px;text-align:center;font-size:12px;font-weight:700}
+@media (max-width:860px){.app-band{grid-template-columns:1fr;padding:24px 20px}.phone{order:-1;width:190px}.phone-screen{min-height:290px}}
+
+/* phones with a notch or rounded corners, and the installed app */
+.site-header{padding-top:env(safe-area-inset-top)}
+.site-footer{padding-bottom:env(safe-area-inset-bottom)}
+@media (display-mode:standalone){.site-header{position:sticky}}

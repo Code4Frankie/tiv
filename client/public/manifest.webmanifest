@@ -1,0 +1,24 @@
+{
+  "name": "Tiv People",
+  "short_name": "Tiv People",
+  "description": "Learn and Speak Tiv with WASEM (Tiv Assistant). A free Tiv dictionary, community and culture guide.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "lang": "en",
+  "categories": ["education", "books", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ask WASEM", "short_name": "WASEM", "url": "/chat?source=shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Add a word", "short_name": "Add words", "url": "/?source=shortcut#contribute", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Community", "short_name": "Community", "url": "/?source=shortcut#community", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

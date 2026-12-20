@@ -115,3 +115,9 @@ Also check the spam folder when testing, and check each provider's current free 
 - The pictures are in `client/public/img/`. Their captions, descriptions and credits are listed in one place, `PHOTOS` in `client/src/Tourism.jsx`. Captions were taken from the file names and the text on the pictures, so check them.
 - Only use pictures you own or have permission for. Stock-photo thumbnails with a watermark (for example Shutterstock) are not allowed. To credit a photographer, add `credit: '...'` to its entry in `PHOTOS`; credits show in the gallery viewer.
 - The map is an OpenStreetMap embed centred on Makurdi. The phrasebook, travel tips and "Discover" cards are in `Tourism.jsx` and are easy to edit.
+
+## The mobile app (installable)
+Tiv People is an installable web app (PWA). Visitors get a **Get the app** section on the home page. On Android Chrome and computers an **Install the app** button appears; on iPhone the steps are Share, then Add to Home Screen (Safari).
+- Files: `client/public/manifest.webmanifest`, `client/public/sw.js` (service worker), `client/public/offline.html`, the `icon-*.png` files, and `client/src/InstallApp.jsx`.
+- The service worker stores only the app's own files. It never stores answers from the API. Change `VERSION` in `sw.js` to make every phone drop its stored files.
+- Optional store buttons: set `VITE_ANDROID_APK_URL` (an APK you host, for example `/downloads/tiv-people.apk`) and/or `VITE_PLAY_STORE_URL` on Vercel, then redeploy. Make the Android file from the live site with PWABuilder (pwabuilder.com). The Set-up Guide PDF has the steps.
