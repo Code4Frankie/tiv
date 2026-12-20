@@ -37,6 +37,7 @@ export default function Landing() {
             <div className="actions">
               <Link to="/chat" className="btn primary big">Chat with WASEM</Link>
               {!user && <Link to="/signup" className="btn light big">Create a free account</Link>}
+              <a href="#app" className="btn light big hero-app">Get the app</a>
             </div>
           </div>
           <HeroSlides />

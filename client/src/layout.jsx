@@ -20,6 +20,7 @@ export function Header() {
           <a href="/#contribute">Add words</a>
           <a href="/#history">History</a>
           <Link to="/chat">Ask WASEM</Link>
+          <a href="/#app" className="nav-app">Get the app</a>
           <a href="/#partner">Partner</a>
           {user ? (
             <>

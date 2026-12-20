@@ -292,3 +292,9 @@ label.file{cursor:pointer}
 .site-header{padding-top:env(safe-area-inset-top)}
 .site-footer{padding-bottom:env(safe-area-inset-bottom)}
 @media (display-mode:standalone){.site-header{position:sticky}}
+
+/* make the app link easy to see */
+.site-header nav a.nav-app{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:3px 12px;font-weight:700}
+.site-header nav a.nav-app:hover{background:var(--gold);color:var(--navy);text-decoration:none}
+@media (display-mode:standalone){.nav-app,.hero-app{display:none}}
+@media (max-width:560px){.slides figcaption{padding-right:150px;font-size:13px}}
