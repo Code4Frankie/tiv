@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: tiv-assistant-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGODB_URI
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SIGNUP_CODE
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5-5
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PASS_PRICE_NGN
+        value: 400
+      - key: PASS_DAYS
+        value: 30
+      - key: FREE_DAILY_AI_LIMIT
+        value: 100
+      - key: BREVO_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_REPLY_TO
+        value: info@frankiecode.org.ng
+      - key: REQUIRE_VERIFIED_EMAIL
+        value: 1
+      - key: SUBSCRIPTIONS_ENABLED
+        value: 0
+      - key: VISITOR_DAILY_MESSAGES
+        value: 8
+      - key: VISITOR_DAILY_AI
+        value: 2
+      - key: MEMBER_DAILY_MESSAGES
+        value: 60
+      - key: MEMBER_DAILY_AI
+        value: 15

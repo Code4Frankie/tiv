@@ -11,10 +11,10 @@ function Status({ api }) {
   const ai = s.ai.ok ? 'working' : s.ai.reason === 'no_credit' ? 'NOT WORKING: the Anthropic account has no credit (dictionary mode is on)' : 'NOT WORKING: last request failed (dictionary mode is on)';
   return (
     <section className="card">
-      <p><b>WASEM\u2019s AI:</b> {ai}{s.ai.at ? ` (last checked ${new Date(s.ai.at).toLocaleString()})` : ' (no request yet)'}</p>
+      <p><b>WASEM&rsquo;s AI:</b> {ai}{s.ai.at ? ` (last checked ${new Date(s.ai.at).toLocaleString()})` : ' (no request yet)'}</p>
       <p><b>WASEM answers given today to visitors and members:</b> {s.aiToday} of {s.settings.freeDaily}</p>
       <p><b>Active subscribers:</b> {s.activeSubscribers} &nbsp; <b>Paid payments:</b> {s.paidPayments} &nbsp; <b>Visitors:</b> {s.visitors} &nbsp; <b>Accounts:</b> {s.users}</p>
-      <p><b>Words waiting for matches:</b> {s.pendingWords} &nbsp; <b>Discussion topics:</b> {s.topics}</p>
+      <p><b>Words waiting for matches:</b> {s.pendingWords} &nbsp; <b>Discussion topics:</b> {s.topics} &nbsp; <b>Family trees:</b> {s.familyTrees ?? 0} &nbsp; <b>People in trees:</b> {s.familyPeople ?? 0}</p>
       <p><b>Visitors (no account):</b> {s.settings.visitor.messages} messages, {s.settings.visitor.ai} WASEM answers and {s.settings.visitor.dict} dictionary matches a day</p>
       <p><b>Members (free account):</b> {s.settings.member.messages} messages, {s.settings.member.ai} WASEM answers and {s.settings.member.dict} dictionary matches a day</p>
       <p><b>Subscriptions:</b> {s.subscriptionsEnabled ? `ON (\u20A6${s.settings.priceNgn} for ${s.settings.passDays} days)` : 'OFF for now (the code is kept; set SUBSCRIPTIONS_ENABLED=1 on Render to switch it on)'}</p>

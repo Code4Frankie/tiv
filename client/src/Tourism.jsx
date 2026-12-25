@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from './router.jsx';
+import ReadMore from './ReadMore.jsx';
 
 // width and height are the real picture sizes. Captions come from your file names, so please check them.
 export const PHOTOS = {
@@ -30,7 +31,7 @@ export function HeroSlides() {
     <figure className="slides" aria-roledescription="carousel" aria-label="Pictures of Tiv culture and land">
       {SLIDES.map((s, n) => (
         <img key={s.src} src={s.src} width={s.w} height={s.h} alt={s.alt} className={n === i ? 'on' : ''}
-          aria-hidden={n === i ? undefined : 'true'} loading={n === 0 ? 'eager' : 'lazy'} fetchpriority={n === 0 ? 'high' : undefined} />
+          aria-hidden={n === i ? undefined : 'true'} loading={n === 0 ? 'eager' : 'lazy'} fetchPriority={n === 0 ? 'high' : undefined} />
       ))}
       <figcaption>{SLIDES[i].caption}</figcaption>
       <div className="slide-controls">
@@ -154,11 +155,7 @@ export function MapSection() {
         </div>
         <div className="card">
           <h3>Where the Tiv live</h3>
-          <p>
-            Most Tiv live in Benue State, on both sides of the Benue River in north-central Nigeria. The marker is
-            Makurdi, the state capital, a natural base for visitors. There are also Tiv communities in Taraba, Nasarawa,
-            Plateau and Cross River states, and in Cameroon.
-          </p>
+          <ReadMore text="Most Tiv live in Benue State, on both sides of the Benue River in north-central Nigeria. The marker is Makurdi, the state capital, a natural base for visitors. There are also Tiv communities in Taraba, Nasarawa, Plateau and Cross River states, and in Cameroon." />
           <p className="actions">
             <a className="btn small" href="https://www.openstreetmap.org/?mlat=7.7337&mlon=8.5214#map=8/7.73/8.52" target="_blank" rel="noopener noreferrer">Open the big map</a>
             <a className="btn small" href="https://www.google.com/maps/search/?api=1&query=Makurdi%2C+Benue+State%2C+Nigeria" target="_blank" rel="noopener noreferrer">Directions in Google Maps</a>
@@ -190,7 +187,7 @@ export function Phrasebook() {
     <section id="phrasebook" className="wrap">
       <p className="eyebrow">Phrasebook</p>
       <h2>Say hello like a local</h2>
-      <p className="lead narrow-text">Eleven phrases for your first conversations. These come from public word lists and are still being checked by Tiv speakers, so ask a speaker when you can.</p>
+      <ReadMore lead className="narrow-text" text="Eleven phrases for your first conversations. These come from public word lists and are still being checked by Tiv speakers, so ask a speaker when you can." />
       <ul className="phrases">
         {PHRASES.map(([en, tiv]) => (
           <li key={en}>
@@ -221,10 +218,10 @@ export function PlanVisit() {
       <h2>Before you go</h2>
       <div className="tips">
         {TIPS.map(([t, d], n) => (
-          <article className="card" key={t}><span className="num">{n + 1}</span><h3>{t}</h3><p>{d}</p></article>
+          <article className="card" key={t}><span className="num">{n + 1}</span><h3>{t}</h3><ReadMore text={d} /></article>
         ))}
       </div>
-      <p className="muted small-text">This is general guidance, not official travel advice. Details change, so confirm everything with local hosts. Have a tip to share? <a href="#community">Post it in the community discussion.</a></p>
+      <p className="muted small-text">General guidance, not official travel advice. Have a tip? <a href="#community">Share it in the discussion.</a></p>
     </section>
   );
 }

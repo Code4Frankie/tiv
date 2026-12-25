@@ -1,4 +1,5 @@
-import { Link } from './router.jsx';
+import { useEffect, useState } from 'react';
+import { Link, usePath } from './router.jsx';
 import { useAuth } from './auth.jsx';
 
 const PHONE = '0802 863 8349';
@@ -8,6 +9,10 @@ const SITE = 'https://www.frankiecode.org.ng';
 
 export function Header() {
   const { user, signOut } = useAuth();
+  const [open, setOpen] = useState(false);
+  const path = usePath();
+  useEffect(() => { setOpen(false); }, [path]);
+  const close = () => setOpen(false);
   return (
     <header className="site-header">
       <div className="bar">
@@ -15,8 +20,10 @@ export function Header() {
           <span className="chip"><img src="/logo-icon.png" alt="" width="40" height="40" /></span>
           <span className="brand-text"><strong>Tiv People</strong><small>Learn and Speak Tiv with WASEM (Tiv Assistant)</small></span>
         </Link>
-        <nav aria-label="Main">
+        <button type="button" className="menu-btn" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen((o) => !o)}>{open ? 'Close' : 'Menu'}</button>
+        <nav aria-label="Main" id="main-nav" className={open ? 'open' : ''} onClick={(e) => { if (e.target.closest('a,button')) close(); }}>
           <a href="/#community">Community</a>
+          <Link to="/family">Family trees</Link>
           <a href="/#contribute">Add words</a>
           <a href="/#history">History</a>
           <Link to="/chat">Ask WASEM</Link>
@@ -51,26 +58,22 @@ export function Footer() {
             <span className="chip"><img src="/logo-icon.png" alt="" width="40" height="40" /></span>
             <strong>Tiv People</strong>
           </div>
-          <p>Learn and Speak Tiv with WASEM (Tiv Assistant), our learning assistant. Words are collected from Tiv speakers and cultural groups and checked by speakers.</p>
+          <p>Learn and Speak Tiv with WASEM.</p>
         </div>
         <div>
           <h3>Developed by</h3>
-          <p>
-            <a href={SITE} target="_blank" rel="noopener noreferrer"><strong>FrankieCode Solutions</strong></a> (www.frankiecode.org.ng)
-          </p>
-          <p>IT solutions, web and software development, cyber security, digital skills training, and graphics and branding. ...we fix it.</p>
+          <p><a href={SITE} target="_blank" rel="noopener noreferrer"><strong>FrankieCode Solutions</strong></a> ...we fix it.</p>
         </div>
         <div>
           <h3>Partner or invest</h3>
-          <p>Want to support Tiv language preservation as a partner, sponsor or investor?</p>
-          <p>
+                    <p>
             <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Tiv People: partnership')}`}>{EMAIL}</a><br />
             <a href={`${WHATSAPP}?text=${encodeURIComponent('Hello, I am interested in Tiv People.')}`} target="_blank" rel="noopener noreferrer">WhatsApp 0706 758 4686</a><br />
             <a href="tel:+2348028638349">Call {PHONE}</a>
           </p>
         </div>
       </div>
-      <p className="legal">&copy; {new Date().getFullYear()} FrankieCode Solutions Limited. All rights reserved. RC 7172739.</p>
+      <p className="legal">&copy; {new Date().getFullYear()} FrankieCode Solutions Limited. RC 7172739.</p>
     </footer>
   );
 }

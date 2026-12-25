@@ -1,7 +1,7 @@
 // Tiv People service worker: lets the app open fast and still show its screens when the signal is weak.
 // It never stores answers from the API (chat, accounts, posts), so nothing private or out of date is kept.
 // Change VERSION when you want every phone to drop its old stored files.
-const VERSION = 'v10';
+const VERSION = 'v11';
 const SHELL = `tiv-shell-${VERSION}`;
 const RUNTIME = `tiv-runtime-${VERSION}`;
 const PRECACHE = ['/', '/offline.html', '/manifest.webmanifest', '/logo-icon.png', '/icon-192.png', '/fonts/dejavu-sans-400.woff', '/fonts/dejavu-sans-700.woff'];

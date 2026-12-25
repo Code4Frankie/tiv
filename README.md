@@ -121,3 +121,12 @@ Tiv People is an installable web app (PWA). Visitors get a **Get the app** secti
 - Files: `client/public/manifest.webmanifest`, `client/public/sw.js` (service worker), `client/public/offline.html`, the `icon-*.png` files, and `client/src/InstallApp.jsx`.
 - The service worker stores only the app's own files. It never stores answers from the API. Change `VERSION` in `sw.js` to make every phone drop its stored files.
 - Optional store buttons: set `VITE_ANDROID_APK_URL` (an APK you host, for example `/downloads/tiv-people.apk`) and/or `VITE_PLAY_STORE_URL` on Vercel, then redeploy. Make the Android file from the live site with PWABuilder (pwabuilder.com). The Set-up Guide PDF has the steps.
+
+## Version 11 additions
+
+- **Private family trees** (`/family`). Each family keeps its own tree, visible only to its members. Anyone can search by family name or place and sees only the name, place and founder. A signed-in person asks to join (with a short message) and the keeper approves or declines in the Keeper's panel. Members add children and wives and edit what they added; only the keeper or an admin removes people. Admins can open every tree for support. The "Muemue family" tree is created automatically on first start with no keeper of its own, so admins approve its members.
+  - Optional settings on Render: `FAMILY_TREES_PER_MEMBER` (default 3), `FAMILY_ADDS_PER_DAY` (default 40 per hour per person), `FAMILY_MAX_PEOPLE` (default 3000 per tree).
+- **Shorter landing page.** Long texts show about 150 characters with a Read more / Read less button.
+- **Menu button** on phones and tablets, shorter footer.
+- **iPhone install guide**: 3 visual steps, a warning with a Copy link button inside WhatsApp or Facebook browsers, and a clear note that there is no App Store version yet.
+- Admin Status now shows the number of family trees and people.

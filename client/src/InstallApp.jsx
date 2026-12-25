@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import ReadMore from './ReadMore.jsx';
 
 // Optional download buttons. Set these on Vercel when you have the files (see the Set-up Guide).
 const APK = import.meta.env.VITE_ANDROID_APK_URL || '';
 const PLAY = import.meta.env.VITE_PLAY_STORE_URL || '';
 
 const isStandalone = () => !!(window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true);
+// Browsers inside other apps (WhatsApp, Facebook, Instagram...) cannot add a site to the home screen.
+const inAppBrowser = () => /FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|Twitter|TikTok|Snapchat|LinkedInApp/i.test(navigator.userAgent || '');
+const notSafariOnIos = () => /CriOS|FxiOS|EdgiOS|OPiOS/i.test(navigator.userAgent || '');
 function detectPlatform() {
   const ua = navigator.userAgent || '';
   if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
@@ -17,10 +21,13 @@ export default function InstallApp() {
   const [installed, setInstalled] = useState(false);
   const [plat, setPlat] = useState('desktop');
   const [note, setNote] = useState('');
+  const [inApp, setInApp] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setPlat(detectPlatform());
     setInstalled(isStandalone());
+    setInApp(inAppBrowser());
     const before = (e) => { e.preventDefault(); setDeferred(e); };
     const done = () => { setInstalled(true); setDeferred(null); setNote(''); };
     window.addEventListener('beforeinstallprompt', before);
@@ -36,9 +43,12 @@ export default function InstallApp() {
     setDeferred(null);
   };
 
+  const copyLink = async () => {
+    try { await navigator.clipboard.writeText(`${window.location.origin}/#app`); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { setNote(`Copy this address: ${window.location.origin}`); }
+  };
   const steps = {
     android: ['Android (Chrome)', 'Tap the \u22EE menu at the top right, then <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.'],
-    ios: ['iPhone and iPad (Safari)', 'Tap the <b>Share</b> button (the square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. Use Safari: browsers inside WhatsApp or Facebook cannot install apps.'],
+    ios: ['iPhone and iPad (Safari)', 'Tap <b>Share</b>, scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. Use Safari, not a browser inside WhatsApp or Facebook.'],
     desktop: ['Computer (Chrome or Edge)', 'Click the <b>install</b> icon at the right end of the address bar, then <b>Install</b>.'],
   };
   const order = [plat, ...['android', 'ios', 'desktop'].filter((k) => k !== plat)];
@@ -49,7 +59,7 @@ export default function InstallApp() {
         <div className="app-copy">
           <p className="eyebrow">Get the app</p>
           <h2 id="app-h">Take Tiv People in your pocket</h2>
-          <p className="lead">Install Tiv People on your phone. It opens like a normal app, with its own icon on your home screen, and WASEM is one tap away.</p>
+          <ReadMore lead text="Install Tiv People on your phone. It opens like a normal app, with its own icon on your home screen, and WASEM is one tap away. There is no App Store version yet, but on iPhone you can add it to your home screen in three taps." />
           <ul className="ticks">
             <li>Opens full screen, like any other app</li>
             <li>Small and light on data: no big download</li>
@@ -67,6 +77,26 @@ export default function InstallApp() {
             </div>
           )}
           {note && <p className="app-note" role="status">{note}</p>}
+
+          {!installed && plat === 'ios' && (
+            <div className="ios-guide" role="group" aria-label="Add Tiv People to your iPhone home screen">
+              <p className="how-title">Add it to your iPhone in 3 taps</p>
+              {inApp && (
+                <div className="ios-warn" role="alert">
+                  <p><strong>You are inside another app.</strong> Open this page in Safari first.</p>
+                  <button type="button" className="btn small" onClick={copyLink}>{copied ? 'Link copied' : 'Copy the link'}</button>
+                  <span> then paste it into Safari.</span>
+                </div>
+              )}
+              <ol className="ios-steps">
+                <li><span className="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg></span><span>Tap <b>Share</b> at the bottom (or top) of Safari</span></li>
+                <li><span className="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M12 8v8M8 12h8" /></svg></span><span>Scroll and tap <b>Add to Home Screen</b></span></li>
+                <li><span className="ico" aria-hidden="true"><b>3</b></span><span>Tap <b>Add</b>. Tiv People now sits on your home screen</span></li>
+              </ol>
+              {!inApp && notSafariOnIos() && <p className="small-text">Using Chrome or another browser? Safari is the most reliable for this.</p>}
+              <p className="small-text">There is no App Store version yet. This adds the real app to your home screen, and it works the same way.</p>
+            </div>
+          )}
 
           {!installed && (
             <div className="how">

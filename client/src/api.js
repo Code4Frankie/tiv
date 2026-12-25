@@ -103,3 +103,17 @@ export const adminApi = () => ({
   addExample: (q, a) => req('/admin/examples', { method: 'POST', body: body({ q, a }) }),
   deleteExample: (id) => req(`/admin/examples/${id}`, { method: 'DELETE' }),
 });
+
+export const families = {
+  list: (q = '') => req(`/families${q ? `?q=${encodeURIComponent(q)}` : ''}`),
+  join: (slug, note) => req(`/families/${encodeURIComponent(slug)}/join`, { method: 'POST', body: body({ note }) }),
+  approve: (slug, uid) => req(`/families/${encodeURIComponent(slug)}/requests/${uid}/approve`, { method: 'POST', body: '{}' }),
+  decline: (slug, uid) => req(`/families/${encodeURIComponent(slug)}/requests/${uid}/decline`, { method: 'POST', body: '{}' }),
+  removeMember: (slug, uid) => req(`/families/${encodeURIComponent(slug)}/members/${uid}`, { method: 'DELETE' }),
+  get: (slug) => req(`/families/${encodeURIComponent(slug)}`),
+  create: (b) => req('/families', { method: 'POST', body: body(b) }),
+  add: (slug, b) => req(`/families/${encodeURIComponent(slug)}/people`, { method: 'POST', body: body(b) }),
+  edit: (slug, id, b) => req(`/families/${encodeURIComponent(slug)}/people/${id}`, { method: 'PATCH', body: body(b) }),
+  remove: (slug, id) => req(`/families/${encodeURIComponent(slug)}/people/${id}`, { method: 'DELETE' }),
+  removeTree: (slug) => req(`/families/${encodeURIComponent(slug)}`, { method: 'DELETE' }),
+};

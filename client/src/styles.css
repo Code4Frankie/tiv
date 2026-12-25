@@ -298,3 +298,90 @@ label.file{cursor:pointer}
 .site-header nav a.nav-app:hover{background:var(--gold);color:var(--navy);text-decoration:none}
 @media (display-mode:standalone){.nav-app,.hero-app{display:none}}
 @media (max-width:560px){.slides figcaption{padding-right:150px;font-size:13px}}
+
+/* ===== Read more ===== */
+.rm p{margin:0 0 .6em}
+.rm.lead{font-size:1.05rem;color:#4a3828}
+.hero .rm.lead,.app-band .rm.lead{color:#d6e0ef}
+.more-btn{background:none;border:0;padding:4px 0;font:700 14px var(--sans);color:var(--green-dark);text-decoration:underline;cursor:pointer}
+.hero .more-btn,.app-band .more-btn{color:var(--gold)}
+
+/* ===== menu: full menu on wide screens, a Menu button on narrow ones ===== */
+.menu-btn{display:none;font:700 14px var(--sans);background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:7px 16px;cursor:pointer}
+@media (max-width:1139px){
+  .menu-btn{display:inline-block}
+  #main-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px;padding:6px 0 10px}
+  #main-nav.open{display:flex}
+  #main-nav a,#main-nav .who{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
+  #main-nav .btn{align-self:flex-start;margin-top:6px}
+  .site-header nav a.nav-app{align-self:flex-start;margin:8px 0}
+}
+
+/* ===== landing: lighter sections ===== */
+.fam-band{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 8px 22px rgba(42,26,16,.08)}
+.mini-tree{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mt{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--green-dark)}
+.mt.root{flex-basis:100%;text-align:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.mt.small{flex-basis:100%;text-align:center;background:#fff;font-weight:400}
+.hist-art{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.hist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.hist-grid .card h3{color:var(--green-dark)}
+details.sources{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details.sources summary{cursor:pointer;font-weight:700}
+details.sources ul{margin:8px 0 0;padding-left:20px}
+@media (max-width:860px){.fam-band{grid-template-columns:1fr;padding:22px}.hist-art{grid-template-columns:1fr}}
+
+/* ===== iPhone install guide ===== */
+.ios-guide{margin-top:16px;border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.07)}
+.ios-steps{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
+.ios-steps li{display:flex;gap:12px;align-items:center}
+.ios-steps .ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--tint);color:var(--navy);display:grid;place-items:center}
+.ios-warn{background:#fff3d6;color:#4a2f00;border-radius:10px;padding:10px 12px;margin:8px 0}
+.ios-warn p{margin:0 0 6px;color:#4a2f00}
+.ios-guide .small-text{color:#c9d5e6;margin:6px 0 0}
+
+/* ===== family trees ===== */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.space-top{margin-top:22px}
+.start-tree summary{cursor:pointer}
+.radios{border:0;padding:0;margin:0;display:flex;gap:18px;flex-wrap:wrap}
+.radios legend{font-weight:700;font-size:15px;margin-bottom:4px;padding:0}
+.radios label,.check{display:flex;gap:6px;align-items:center;font-size:15px}
+.radios input,.check input{width:auto}
+select{font:inherit;padding:10px 12px;border:1px solid #cdbba0;border-radius:9px;background:#fff;color:var(--ink);width:100%}
+.tree-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tree-tools input[type=search]{max-width:300px}
+.tree-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.tree-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px;overflow-x:auto}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:14px;padding-left:16px;border-left:2px solid var(--line)}
+.node{position:relative;margin:6px 0}
+.tree ul>.node::before{content:"";position:absolute;left:-16px;top:18px;width:14px;border-top:2px solid var(--line)}
+.person{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:12px;padding:6px 10px;background:#fff}
+.person.female{border-left-color:var(--leaf)}
+.person.sel,.wife.sel{outline:3px solid var(--gold);background:#fff9ee}
+.person.hit,.wife.hit{background:#fff3c9}
+.tog{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--tint);font:700 16px/1 var(--sans);cursor:pointer;color:var(--green-dark)}
+.tog.none{display:inline-block;border:0;background:none;text-align:center;line-height:28px;color:var(--muted);cursor:default}
+.pname{background:none;border:0;padding:2px 0;font:700 15px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.pname:hover{text-decoration:underline;color:var(--green-dark)}
+.life{font-size:13px;color:var(--muted)}
+.count{font-size:12px;color:var(--navy2);background:#e8eff9;border-radius:999px;padding:1px 9px}
+.wives{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 0 38px}
+.wife{border:1px dashed #cdbba0;background:#fbf6ec;border-radius:999px;padding:3px 12px;font:13px var(--sans);cursor:pointer;color:var(--ink)}
+.wife .wl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--green-dark);font-weight:700;margin-right:6px}
+.person-panel{position:sticky;top:90px}
+.facts{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.facts dt{font-weight:700;color:var(--green-dark)}
+.facts dd{margin:0}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--navy2);text-decoration:underline;cursor:pointer}
+.btn.danger{border-color:#9b1c1c;color:#9b1c1c}
+.btn.danger:hover{background:#fbeaea}
+.row.wrap-row,.wrap-row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.person-form h4{margin:12px 0 4px;font-size:1.05rem}
+@media (max-width:900px){.tree-layout{grid-template-columns:1fr}.person-panel{position:static}}
+.plain{list-style:none;margin:6px 0 12px;padding:0}
+.plain li{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.keeper{margin:14px 0}
+.keeper summary{cursor:pointer}
+.locked{max-width:560px}

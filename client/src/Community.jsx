@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ReadMore from './ReadMore.jsx';
 import { words, posts, uploadMedia, mediaUrl } from './api.js';
 import { Link } from './router.jsx';
 import { useAuth } from './auth.jsx';
@@ -63,11 +64,7 @@ export function AddWords() {
   return (
     <section id="contribute" className="wrap">
       <h2>Teach the dictionary</h2>
-      <p className="lead">
-        Know a Tiv word that is missing? Add it, with its meaning. It joins the dictionary when {pending.acceptAt} different
-        people suggest or agree with the same meaning, and suggestions with the fewest matches are dropped. You do not need
-        to sign in.
-      </p>
+      <ReadMore lead text={`Know a Tiv word that is missing? Add it, with its meaning. It joins the dictionary when ${pending.acceptAt} different people suggest or agree with the same meaning, and suggestions with the fewest matches are dropped. You do not need to sign in.`} />
       <div className="split top">
         <form className="card stack" onSubmit={submit}>
           <div className="field"><label htmlFor="w-tiv">Tiv word or phrase</label>

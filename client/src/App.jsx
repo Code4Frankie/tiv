@@ -5,11 +5,14 @@ import { Header, Footer } from './layout.jsx';
 import Landing from './Landing.jsx';
 import Chat from './Chat.jsx';
 import Admin from './Admin.jsx';
+import { FamilyList, FamilyTree } from './Family.jsx';
 import { SignIn, SignUp, VerifyEmail, ForgotPassword, ResetPassword } from './AuthPages.jsx';
 
 function Pages() {
   const path = usePath().replace(/\/+$/, '') || '/';
   useEffect(() => { if (window.location.hash === '#admin') navigate('/admin'); }, []); // old admin link
+  if (path === '/family') return <FamilyList />;
+  if (path.startsWith('/family/')) return <FamilyTree key={path} slug={decodeURIComponent(path.slice(8))} />;
   if (path === '/chat') return <Chat />;
   if (path === '/signin') return <SignIn />;
   if (path === '/signup') return <SignUp />;
