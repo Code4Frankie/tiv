@@ -5,6 +5,7 @@ import { Header, Footer } from './layout.jsx';
 import Landing from './Landing.jsx';
 import Chat from './Chat.jsx';
 import Admin from './Admin.jsx';
+import Festive from './Festive.jsx';
 import { FamilyList, FamilyTree } from './Family.jsx';
 import { SignIn, SignUp, VerifyEmail, ForgotPassword, ResetPassword } from './AuthPages.jsx';
 
@@ -30,6 +31,7 @@ export default function App() {
         <Header />
         <main id="content"><Pages /></main>
         <Footer />
+        <Festive />
       </div>
     </AuthProvider>
   );

@@ -130,3 +130,4 @@ Tiv People is an installable web app (PWA). Visitors get a **Get the app** secti
 - **Menu button** on phones and tablets, shorter footer.
 - **iPhone install guide**: 3 visual steps, a warning with a Copy link button inside WhatsApp or Facebook browsers, and a clear note that there is no App Store version yet.
 - Admin Status now shows the number of family trees and people.
+- **Christmas decorations.** Poinsettias, gift boxes and bows drift down every page from 1 December 2026 and disappear by themselves at midnight (Nigeria time) on 16 January 2027. Visitors can hide them with a button, and they are switched off for people who have asked their device to reduce motion. To change the dates, edit `FESTIVE_START` and `FESTIVE_END` in `client/src/Festive.jsx`. To remove the feature later, delete `Festive.jsx` and its two lines in `App.jsx`.
