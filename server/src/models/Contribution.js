@@ -8,7 +8,7 @@ const schema = new mongoose.Schema(
     english: { type: String, required: true, maxlength: 120 },
     kTiv: { type: String, required: true, index: true },
     kEn: { type: String, required: true },
-    contributors: [{ _id: false, key: String, name: String, at: { type: Date, default: Date.now } }],
+    contributors: [{ _id: false, key: String, name: String, via: String, at: { type: Date, default: Date.now } }], // via: 'submit' (typed the word) or 'agree' (clicked That is right)
     count: { type: Number, default: 1 },
     status: { type: String, enum: ['pending', 'accepted', 'rejected', 'expired'], default: 'pending', index: true },
     reason: { type: String, default: '' },

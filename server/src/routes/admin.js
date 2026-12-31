@@ -20,11 +20,22 @@ import Payment from '../models/Payment.js';
 import ActorUsage from '../models/ActorUsage.js';
 import FamilyTree from '../models/FamilyTree.js';
 import Person from '../models/Person.js';
+import { promoCfg } from '../lib/promo.js';
 
 const router = Router();
 router.use(express.json({ limit: '2mb' }));
 
 router.use(requireAdmin);
+
+// People who finished the New Year reward (added the words), so the data can be sent.
+router.get('/promo', async (_req, res) => {
+  const cfg = promoCfg();
+  const [started, done] = await Promise.all([
+    User.countDocuments({ createdAt: { $gte: new Date(cfg.start), $lt: new Date(cfg.end) } }),
+    User.find({ promoDoneAt: { $ne: null } }).sort({ promoDoneAt: 1 }).limit(500).select('name email promoDoneAt createdAt').lean(),
+  ]);
+  res.json({ start: cfg.start, end: cfg.end, needed: cfg.needed, gb: cfg.gb, signedUp: started, finished: done });
+});
 
 router.get('/status', async (_req, res) => {
   const [aiToday, activeSubscribers, paidPayments, visitors, users, pendingWords, topics, familyTrees, familyPeople] = await Promise.all([

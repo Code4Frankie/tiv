@@ -11,6 +11,7 @@ import adminRoutes from './routes/admin.js';
 import payRoutes from './routes/pay.js';
 import authRoutes from './routes/auth.js';
 import wordsRoutes from './routes/words.js';
+import promoRoutes from './routes/promo.js';
 import postsRoutes from './routes/posts.js';
 import mediaRoutes from './routes/media.js';
 import familyRoutes from './routes/family.js';
@@ -38,6 +39,7 @@ app.use('/api/admin', rateLimit({ windowMs: 15 * 60 * 1000, limit: 200 }), admin
 app.use('/api/auth', authRoutes);
 app.use('/api/pay', payRoutes);
 app.use('/api/words', wordsRoutes);
+app.use('/api/promo', promoRoutes);
 app.use('/api/posts', postsRoutes);
 app.use('/api/media', mediaRoutes);
 app.use('/api/families', familyRoutes);

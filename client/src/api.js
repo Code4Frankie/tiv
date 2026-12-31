@@ -93,6 +93,7 @@ export const adminApi = () => ({
   posts: (filter = 'reported') => req(`/admin/posts?filter=${filter}`),
   setPostStatus: (id, status) => req(`/admin/posts/${id}`, { method: 'PATCH', body: body({ status }) }),
   status: () => req('/admin/status'),
+  promo: () => req('/admin/promo'),
   users: () => req('/admin/users'),
   setDisabled: (id, disabled) => req(`/admin/users/${id}`, { method: 'PATCH', body: body({ disabled }) }),
   entries: (search = '') => req(`/admin/entries?search=${encodeURIComponent(search)}`),
@@ -117,3 +118,5 @@ export const families = {
   remove: (slug, id) => req(`/families/${encodeURIComponent(slug)}/people/${id}`, { method: 'DELETE' }),
   removeTree: (slug) => req(`/families/${encodeURIComponent(slug)}`, { method: 'DELETE' }),
 };
+
+export const promo = { get: () => req('/promo') };

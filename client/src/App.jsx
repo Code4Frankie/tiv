@@ -6,6 +6,7 @@ import Landing from './Landing.jsx';
 import Chat from './Chat.jsx';
 import Admin from './Admin.jsx';
 import Festive from './Festive.jsx';
+import Promo from './Promo.jsx';
 import { FamilyList, FamilyTree } from './Family.jsx';
 import { SignIn, SignUp, VerifyEmail, ForgotPassword, ResetPassword } from './AuthPages.jsx';
 
@@ -32,6 +33,7 @@ export default function App() {
         <main id="content"><Pages /></main>
         <Footer />
         <Festive />
+        <Promo />
       </div>
     </AuthProvider>
   );

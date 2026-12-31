@@ -49,7 +49,7 @@ export async function submitWord({ tiv, english }, who) {
       if (mine(existing)) return { status: 'already', contribution: existing };
       const upd = await Contribution.findOneAndUpdate(
         { _id: existing._id, 'contributors.key': { $ne: who.key } },
-        { $push: { contributors: { key: who.key, name: who.name } }, $inc: { count: 1 } },
+        { $push: { contributors: { key: who.key, name: who.name, via: 'submit' } }, $inc: { count: 1 } },
         { new: true }
       );
       await sweepWord(kTiv);
@@ -66,7 +66,7 @@ export async function submitWord({ tiv, english }, who) {
       await Contribution.updateOne({ _id: rivals[0]._id }, { status: 'expired', reason: 'Replaced: fewest matches' });
     }
     try {
-      const created = await Contribution.create({ tiv, english, kTiv, kEn, contributors: [{ key: who.key, name: who.name }], count: 1 });
+      const created = await Contribution.create({ tiv, english, kTiv, kEn, contributors: [{ key: who.key, name: who.name, via: 'submit' }], count: 1 });
       await sweepWord(kTiv);
       return { status: 'added', contribution: created };
     } catch (err) {
@@ -82,7 +82,7 @@ export async function agreeWith(id, who) {
   if (c.contributors.some((x) => x.key === who.key)) return { status: 'already', contribution: c };
   const upd = await Contribution.findOneAndUpdate(
     { _id: id, status: 'pending', 'contributors.key': { $ne: who.key } },
-    { $push: { contributors: { key: who.key, name: who.name } }, $inc: { count: 1 } },
+    { $push: { contributors: { key: who.key, name: who.name, via: 'agree' } }, $inc: { count: 1 } },
     { new: true }
   );
   await sweepWord(c.kTiv);

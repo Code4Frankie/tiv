@@ -131,3 +131,11 @@ Tiv People is an installable web app (PWA). Visitors get a **Get the app** secti
 - **iPhone install guide**: 3 visual steps, a warning with a Copy link button inside WhatsApp or Facebook browsers, and a clear note that there is no App Store version yet.
 - Admin Status now shows the number of family trees and people.
 - **Christmas decorations.** Poinsettias, gift boxes and bows drift down every page from 1 December 2026 and disappear by themselves at midnight (Nigeria time) on 16 January 2027. Visitors can hide them with a button, and they are switched off for people who have asked their device to reduce motion. To change the dates, edit `FESTIVE_START` and `FESTIVE_END` in `client/src/Festive.jsx`. To remove the feature later, delete `Festive.jsx` and its two lines in `App.jsx`.
+
+
+## Version 13 additions: New Year 3GB data reward
+- A popup (and a small "3GB data reward" button) invites visitors to sign up within 72 hours. Members who joined in the window are asked to add 10 Tiv words; then a WhatsApp button (wa.me/2349075435559) appears.
+- Only words a member typed in themselves count (not "That is right" clicks), only after they joined, and rejected words do not count. Older members see nothing.
+- The server decides everything, and the WhatsApp link is only sent after the 10th word. The message includes the member's name and email.
+- Admin > reward tab lists who finished, so you can check their words (Community tab) and send the data.
+- Settings on Render (all optional): PROMO_START (default 2026-12-31T16:42:00+01:00), PROMO_HOURS (72), PROMO_WORDS (10), PROMO_GB (3), PROMO_WHATSAPP (2349075435559), PROMO_ENABLED=0 to switch it off.

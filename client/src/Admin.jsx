@@ -24,6 +24,29 @@ function Status({ api }) {
   );
 }
 
+function Reward({ api }) {
+  const [d, setD] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => { api.promo().then(setD).catch((e) => setErr(e.message)); }, [api]);
+  if (err) return <p className="err">{err}</p>;
+  if (!d) return <p>Loading...</p>;
+  const fmt = (t) => new Date(t).toLocaleString();
+  return (
+    <section>
+      <p><b>New Year reward:</b> {d.gb}GB data after {d.needed} words. Offer runs {fmt(d.start)} to {fmt(d.end)}.</p>
+      <p><b>Signed up in the offer:</b> {d.signedUp} &nbsp; <b>Finished the words:</b> {d.finished.length}</p>
+      <p className="muted">Check their words in the Community tab, then send the data when they message you on WhatsApp. They give you the name and email shown here.</p>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Finished</th></tr></thead>
+          <tbody>{d.finished.map((u) => <tr key={u._id}><td>{u.name}</td><td>{u.email}</td><td>{fmt(u.promoDoneAt)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      {d.finished.length === 0 && <p className="muted">Nobody has finished yet.</p>}
+    </section>
+  );
+}
+
 function Words({ api }) {
   const [search, setSearch] = useState('');
   const [data, setData] = useState({ items: [], total: 0 });
@@ -286,11 +309,12 @@ export default function Admin() {
     <section className="wrap admin">
       <h1 className="page-title">Admin</h1>
       <nav className="tabs" aria-label="Admin sections">
-        {['status', 'words', 'community', 'posts', 'import', 'reviews', 'users'].map((t) => (
+        {['status', 'reward', 'words', 'community', 'posts', 'import', 'reviews', 'users'].map((t) => (
           <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>
         ))}
       </nav>
       {tab === 'status' && <Status api={api} />}
+      {tab === 'reward' && <Reward api={api} />}
       {tab === 'words' && <Words api={api} />}
       {tab === 'community' && <Community api={api} />}
       {tab === 'posts' && <Moderation api={api} />}

@@ -11,6 +11,7 @@ export default mongoose.model(
       disabled: { type: Boolean, default: false },
       emailVerified: { type: Boolean, default: false },
       passwordChangedAt: Date,
+      promoDoneAt: Date, // when they finished the New Year data reward words
     },
     { timestamps: true }
   )
