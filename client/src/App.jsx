@@ -10,8 +10,36 @@ import Promo from './Promo.jsx';
 import { FamilyList, FamilyTree } from './Family.jsx';
 import { SignIn, SignUp, VerifyEmail, ForgotPassword, ResetPassword } from './AuthPages.jsx';
 
+// Each page gets its own title, description and address for search engines and for link previews.
+const META = {
+  '/': ['Tiv People | Learn the Tiv Language, Tiv Dictionary, Culture and Family Trees', 'Tiv People: learn and speak the Tiv language with WASEM, a free Tiv dictionary and learning assistant. Explore Tiv culture, history, family trees and community.'],
+  '/chat': ['Chat with WASEM | Learn Tiv Online | Tiv People', 'Ask WASEM anything in Tiv or English. Learn Tiv words, greetings and phrases with a free Tiv dictionary and learning assistant.'],
+  '/family': ['Tiv Family Trees | Trace Your Roots | Tiv People', 'Build a private Tiv family tree and trace your roots at home and in the diaspora. Only members of your family can see the names inside.'],
+  '/signup': ['Join Tiv People Free | Create an Account', 'Create a free Tiv People account to chat with WASEM, add Tiv words, join the community and build your family tree.'],
+  '/signin': ['Sign in | Tiv People', 'Sign in to Tiv People.'],
+};
+function usePageMeta(path) {
+  useEffect(() => {
+    const key = path.startsWith('/family/') ? '/family' : path;
+    const [title, desc] = META[key] || META['/'];
+    document.title = path.startsWith('/family/') ? 'Family tree | Tiv People' : title;
+    const set = (sel, attr, val) => { const el = document.head.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    set('meta[name="description"]', 'content', desc);
+    set('meta[property="og:title"]', 'content', document.title);
+    set('meta[property="og:description"]', 'content', desc);
+    const url = `https://tivpeople.net.ng${META[key] ? key : '/'}`;
+    set('link[rel="canonical"]', 'href', path.startsWith('/family/') ? 'https://tivpeople.net.ng/family' : url);
+    set('meta[property="og:url"]', 'content', url);
+    // Private pages are kept out of search results.
+    let r = document.head.querySelector('meta[name="robots"]');
+    const hide = ['/admin', '/verify-email', '/reset-password', '/forgot-password'].includes(path) || path.startsWith('/family/');
+    if (r) r.setAttribute('content', hide ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1');
+  }, [path]);
+}
+
 function Pages() {
   const path = usePath().replace(/\/+$/, '') || '/';
+  usePageMeta(path);
   useEffect(() => { if (window.location.hash === '#admin') navigate('/admin'); }, []); // old admin link
   if (path === '/family') return <FamilyList />;
   if (path.startsWith('/family/')) return <FamilyTree key={path} slug={decodeURIComponent(path.slice(8))} />;
