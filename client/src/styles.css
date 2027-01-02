@@ -423,3 +423,51 @@ select{font:inherit;padding:10px 12px;border:1px solid #cdbba0;border-radius:9px
 .promo-wa:hover{background:#1fbd5b}
 @media (max-width:640px){.promo-pill{left:10px;bottom:10px;font-size:13px}.promo{padding:22px 16px 18px}}
 @media (prefers-reduced-motion:reduce){.promo-bar i{transition:none}}
+
+/* Board games: Aterataa kaa and Daa */
+.gm-home h1,.gm-page h1{margin-bottom:.3em}
+.gm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:18px 0}
+.gm-card{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.gm-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.gm-card h2{margin:0;font-size:1.35rem}.gm-card p{margin:0;flex:1}
+.gm-card-art{height:110px;border-radius:12px;background:#7a4a26;display:grid;gap:6px;padding:10px;align-content:center}
+.gm-card-art.ayo{grid-template-columns:repeat(6,1fr)}
+.gm-card-art.ayo i{font-style:normal;background:#4a2c14;color:#f6efe3;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 14px var(--sans)}
+.gm-card-art.daa{grid-template-columns:repeat(8,1fr);gap:0;padding:0;overflow:hidden}
+.gm-card-art.daa i{aspect-ratio:1;background:#ead9bd;position:relative}.gm-card-art.daa i.d{background:#7a4a26}
+.gm-card-art.daa i.p0::after,.gm-card-art.daa i.p1::after{content:"";position:absolute;inset:14%;border-radius:50%}
+.gm-card-art.daa i.p0::after{background:#f6efe3;border:2px solid #b89a6a}.gm-card-art.daa i.p1::after{background:#0b1f3a;border:2px solid #000}
+.gm-note,.gm-small{color:var(--muted);font-size:14px}
+.gm-setup{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:8px 0 14px}
+.gm-setup .field{margin:0;min-width:170px}
+.gm-score{display:flex;justify-content:space-between;gap:10px;max-width:560px;margin:6px 0;font-size:17px}
+.gm-score span{padding:4px 12px;border-radius:999px;border:2px solid transparent}
+.gm-score span.on{border-color:var(--gold);background:var(--tint)}
+.gm-status{font-size:18px;font-weight:600;margin:12px 0;min-height:1.5em}.gm-status.over{color:#1d6b32;font-size:22px}
+.gm-rules{margin-top:18px;max-width:640px}.gm-rules summary{cursor:pointer;font-weight:700}.gm-rules li{margin:.4em 0}
+/* Aterataa kaa board */
+.gm-ayo{background:linear-gradient(#8a5630,#6e4222);border:4px solid #4a2c14;border-radius:22px;padding:14px;max-width:560px;display:grid;gap:12px}
+.gm-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.gm-pit{position:relative;aspect-ratio:1;border-radius:50%;border:3px solid #3a2110;background:radial-gradient(circle at 40% 35%,#5a341a,#3a2110);color:#f6efe3;cursor:default;padding:0;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.gm-pit b{position:absolute;bottom:2px;right:6px;font-size:clamp(13px,3.6vw,20px);text-shadow:0 1px 2px #000}
+.gm-pit.can{cursor:pointer;border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,184,100,.5)}
+.gm-pit.can:hover,.gm-pit.can:focus-visible{background:radial-gradient(circle at 40% 35%,#74441f,#4a2c14);outline:3px solid #fff}
+.gm-pit:disabled{opacity:1}
+.gm-pit.last{box-shadow:0 0 0 4px rgba(120,200,140,.85)}.gm-pit.from{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.gm-seeds{position:absolute;inset:0}
+.gm-seeds i{position:absolute;left:50%;top:50%;width:clamp(6px,1.6vw,10px);aspect-ratio:1;border-radius:50%;background:#e3b873;border:1px solid #6e4222;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--d)))}
+/* Daa board */
+.gm-daa{display:grid;grid-template-columns:repeat(8,1fr);max-width:560px;aspect-ratio:1;border:4px solid #4a2c14;border-radius:8px;overflow:hidden}
+.gm-sq{position:relative;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:default;aspect-ratio:1}
+.gm-sq.lt{background:#ead9bd}.gm-sq.dk{background:#7a4a26}
+.gm-sq:disabled{opacity:1}
+.gm-sq.movable,.gm-sq.dest{cursor:pointer}
+.gm-sq.movable .gm-pc{box-shadow:0 0 0 3px var(--gold)}
+.gm-sq.sel{background:#9a6a3a}.gm-sq.sel .gm-pc{box-shadow:0 0 0 4px #fff}
+.gm-sq.dest::after{content:"";position:absolute;width:34%;height:34%;border-radius:50%;background:rgba(120,220,150,.9);border:2px solid #fff}
+.gm-sq.lastsq{box-shadow:inset 0 0 0 3px rgba(120,200,140,.8)}
+.gm-sq:focus-visible{outline:3px solid #fff;outline-offset:-3px;z-index:2}
+.gm-pc{width:78%;height:78%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,4vw,26px);line-height:1}
+.gm-pc.p0{background:radial-gradient(circle at 35% 30%,#fff,#f6efe3 55%,#cdb98f);border:3px solid #b89a6a;color:#9a6a1a}
+.gm-pc.p1{background:radial-gradient(circle at 35% 30%,#2a4a7a,#0b1f3a 60%);border:3px solid #000;color:#e3b864}
+@media (prefers-reduced-motion:reduce){.gm-card{transition:none}.gm-card:hover{transform:none}}

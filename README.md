@@ -139,3 +139,8 @@ Tiv People is an installable web app (PWA). Visitors get a **Get the app** secti
 - The server decides everything, and the WhatsApp link is only sent after the 10th word. The message includes the member's name and email.
 - Admin > reward tab lists who finished, so you can check their words (Community tab) and send the data.
 - Settings on Render (all optional): PROMO_START (default 2026-12-31T16:42:00+01:00), PROMO_HOURS (72), PROMO_WORDS (10), PROMO_GB (3), PROMO_WHATSAPP (2349075435559), PROMO_ENABLED=0 to switch it off.
+
+## Version 15 additions: Tiv board games
+- /games lists two games: **Aterataa kaa** (Ayo, the seed-sowing game) and **Daa** (draughts). Each can be played against the computer (easy, medium, hard) or a friend on the same phone. No sign-up needed.
+- Rules are written on each page under "How to play". Rules differ between villages, so they are kept in `client/src/games/ayo.js` and `daa.js` and can be changed there.
+- Added to the menu, the landing page, the sitemap and the search-engine titles.

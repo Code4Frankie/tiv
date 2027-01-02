@@ -112,6 +112,20 @@ ${access?.subscriptionsEnabled
         </div>
       </section>
 
+      <section id="games" className="wrap" aria-labelledby="games-band-h">
+        <div className="fam-band">
+          <div>
+            <p className="eyebrow">Play</p>
+            <h2 id="games-band-h">Tiv board games</h2>
+            <ReadMore text="Play Aterataa kaa, the Tiv seed game (Ayo), and Daa, draughts, free on your phone. Challenge the computer or a friend." />
+            <div className="actions">
+              <Link to="/games/ayo" className="btn primary">Play Aterataa kaa</Link>
+              <Link to="/games/daa" className="btn">Play Daa</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Discover />
       <Gallery />
       <MapSection />

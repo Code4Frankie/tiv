@@ -24,6 +24,7 @@ export function Header() {
         <nav aria-label="Main" id="main-nav" className={open ? 'open' : ''} onClick={(e) => { if (e.target.closest('a,button')) close(); }}>
           <a href="/#community">Community</a>
           <Link to="/family">Family trees</Link>
+          <Link to="/games">Games</Link>
           <a href="/#contribute">Add words</a>
           <a href="/#history">History</a>
           <Link to="/chat">Ask WASEM</Link>
